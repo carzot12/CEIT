@@ -3,14 +3,70 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useAuth } from "@/hooks/use-auth";
+import { Loader2 } from "lucide-react";
+
 import NotFound from "@/pages/not-found";
+import Landing from "@/pages/landing";
+import Dashboard from "@/pages/dashboard";
+import InternshipsPage from "@/pages/internships";
+import InternshipDetailPage from "@/pages/internship-detail";
+import ApplicationsPage from "@/pages/applications";
+
+function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-slate-50">
+        <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    // In a real app we might redirect, but for this flow the backend handles auth redirect
+    // or we show the landing page. Here we'll redirect to login API.
+    window.location.href = "/api/login";
+    return null;
+  }
+
+  return <Component />;
+}
 
 function Router() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-slate-50">
+        <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+      </div>
+    );
+  }
+
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      {/* Public Route */}
+      <Route path="/">
+        {user ? <Dashboard /> : <Landing />}
+      </Route>
+
+      {/* Protected Routes */}
+      <Route path="/dashboard">
+        <ProtectedRoute component={Dashboard} />
+      </Route>
+      <Route path="/internships">
+        <ProtectedRoute component={InternshipsPage} />
+      </Route>
+      <Route path="/internships/:id">
+        <ProtectedRoute component={InternshipDetailPage} />
+      </Route>
+      <Route path="/applications">
+        <ProtectedRoute component={ApplicationsPage} />
+      </Route>
+
+      {/* Fallback */}
       <Route component={NotFound} />
     </Switch>
   );

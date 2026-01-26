@@ -1,16 +1,125 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
+import { z } from "zod";
+import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // Setup Auth
+  await setupAuth(app);
+  registerAuthRoutes(app);
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // Internships (Public or Protected? Let's make public to browse, but tracking needs auth)
+  app.get(api.internships.list.path, async (req, res) => {
+    const internships = await storage.getInternships();
+    res.json(internships);
+  });
+
+  app.get(api.internships.get.path, async (req, res) => {
+    const internship = await storage.getInternship(Number(req.params.id));
+    if (!internship) {
+      return res.status(404).json({ message: "Internship not found" });
+    }
+    res.json(internship);
+  });
+
+  // Applications (Protected)
+  app.get(api.applications.list.path, isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const apps = await storage.getApplications(userId);
+    res.json(apps);
+  });
+
+  app.post(api.applications.create.path, isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const input = api.applications.create.input.parse(req.body);
+      const appCreated = await storage.createApplication(userId, input);
+      res.status(201).json(appCreated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.patch(api.applications.update.path, isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const input = api.applications.update.input.parse(req.body);
+      const appUpdated = await storage.updateApplication(Number(req.params.id), userId, input);
+      if (!appUpdated) {
+        return res.status(404).json({ message: "Application not found" });
+      }
+      res.json(appUpdated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  // Seed Data
+  await seedDatabase();
 
   return httpServer;
+}
+
+async function seedDatabase() {
+  const existing = await storage.getInternships();
+  if (existing.length === 0) {
+    const seeds = [
+      {
+        title: "Junior Structural Engineer Intern",
+        company: "BuildRight Construction",
+        location: "New York, NY",
+        description: "Assist with structural analysis and design of high-rise buildings.",
+        requirements: "Studying Civil Engineering, knowledge of AutoCAD and Revit."
+      },
+      {
+        title: "Transportation Engineering Intern",
+        company: "Metro Transit Authority",
+        location: "Chicago, IL",
+        description: "Work on traffic flow optimization and public transit planning projects.",
+        requirements: "Civil Engineering major, interest in urban planning."
+      },
+      {
+        title: "Geotechnical Engineering Intern",
+        company: "GeoTech Solutions",
+        location: "San Francisco, CA",
+        description: "Field work involving soil sampling and lab testing for foundation design.",
+        requirements: "Strong background in soil mechanics."
+      },
+      {
+        title: "Construction Management Intern",
+        company: "Skyline Builders",
+        location: "Austin, TX",
+        description: "Assist project managers with scheduling, budgeting, and site supervision.",
+        requirements: "Civil Engineering or Construction Management major."
+      },
+      {
+        title: "Water Resources Intern",
+        company: "AquaPure Engineering",
+        location: "Seattle, WA",
+        description: "Design of stormwater management systems and hydraulic modeling.",
+        requirements: "Knowledge of HEC-RAS and hydrology."
+      }
+    ];
+
+    for (const seed of seeds) {
+      await storage.createInternship(seed);
+    }
+  }
 }
