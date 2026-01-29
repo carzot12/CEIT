@@ -2,10 +2,15 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Building2, HardHat, FileText, Search } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
+import type { CompanySettings } from "@shared/schema";
 
 export default function Landing() {
   const { user } = useAuth();
+  const { data: companySettings } = useQuery<CompanySettings | null>({
+    queryKey: ["/api/company-settings"],
+  });
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
@@ -13,9 +18,15 @@ export default function Landing() {
       <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            <div className="flex items-center gap-2">
-              <Building2 className="w-8 h-8 text-blue-600" />
-              <span className="font-display font-bold text-xl tracking-wider text-slate-900">CIVIL PORTAL</span>
+            <div className="flex items-center gap-3">
+              {companySettings?.logoUrl ? (
+                <img src={companySettings.logoUrl} alt="Logo" className="h-10 w-auto object-contain" />
+              ) : (
+                <Building2 className="w-8 h-8 text-primary" />
+              )}
+              <span className="font-display font-bold text-xl tracking-wider text-slate-900">
+                {companySettings?.companyName || "PRAKTIKUM PORTAL"}
+              </span>
             </div>
             <div className="flex items-center gap-4">
               {user ? (
@@ -49,17 +60,28 @@ export default function Landing() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-6 tracking-wide uppercase">
-                For Civil Engineering Students
+              <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6 tracking-wide uppercase">
+                {companySettings?.constructionSite || "Praktikum Bauingenieurwesen"}
               </span>
               <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 mb-8 tracking-tight leading-none">
-                Build Your Future <br className="hidden md:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800">
-                  One Internship at a Time
-                </span>
+                {companySettings?.companyName ? (
+                  <>
+                    Willkommen bei <br className="hidden md:block" />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/70">
+                      {companySettings.companyName}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Praktikum <br className="hidden md:block" />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/70">
+                      Bauingenieurwesen
+                    </span>
+                  </>
+                )}
               </h1>
               <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-                The premier platform connecting ambitious civil engineering students with top infrastructure, construction, and design firms.
+                {companySettings?.address || "Das Portal für deine Praktikumszeit - Zeiten erfassen, Berichte erstellen, alles verwalten."}
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

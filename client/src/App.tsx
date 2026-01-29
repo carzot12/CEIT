@@ -12,6 +12,7 @@ import Dashboard from "@/pages/dashboard";
 import InternshipsPage from "@/pages/internships";
 import InternshipDetailPage from "@/pages/internship-detail";
 import ApplicationsPage from "@/pages/applications";
+import SettingsPage from "@/pages/settings";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user, isLoading } = useAuth();
@@ -64,6 +65,9 @@ function Router() {
       </Route>
       <Route path="/applications">
         <ProtectedRoute component={ApplicationsPage} />
+      </Route>
+      <Route path="/settings">
+        <ProtectedRoute component={SettingsPage} />
       </Route>
 
       {/* Fallback */}

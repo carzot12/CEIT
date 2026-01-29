@@ -1,36 +1,51 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
+import { useQuery } from "@tanstack/react-query";
 import { 
   Building2, 
   Briefcase, 
   LayoutDashboard, 
   LogOut, 
   Menu,
-  HardHat
+  HardHat,
+  Settings
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import type { CompanySettings } from "@shared/schema";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  const { data: companySettings } = useQuery<CompanySettings | null>({
+    queryKey: ["/api/company-settings"],
+  });
 
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Browse Internships", href: "/internships", icon: Briefcase },
-    { name: "My Applications", href: "/applications", icon: HardHat },
+    { name: "Praktikumsstellen", href: "/internships", icon: Briefcase },
+    { name: "Meine Bewerbungen", href: "/applications", icon: HardHat },
+    { name: "Einstellungen", href: "/settings", icon: Settings },
   ];
 
   const NavContent = () => (
     <div className="flex flex-col h-full bg-slate-900 text-white">
       <div className="p-6 border-b border-slate-800">
         <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
-          <Building2 className="w-8 h-8 text-blue-400" />
+          {companySettings?.logoUrl ? (
+            <img src={companySettings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded" />
+          ) : (
+            <Building2 className="w-8 h-8 text-blue-400" />
+          )}
           <div>
-            <h1 className="text-lg font-bold font-display uppercase tracking-wider text-white">Civil<span className="text-blue-400">Portal</span></h1>
-            <p className="text-xs text-slate-400">Engineering Careers</p>
+            <h1 className="text-lg font-bold font-display uppercase tracking-wider text-white">
+              {companySettings?.companyName || "Praktikum"}
+            </h1>
+            <p className="text-xs text-slate-400">
+              {companySettings?.constructionSite || "Bauingenieurwesen"}
+            </p>
           </div>
         </Link>
       </div>
@@ -91,8 +106,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile Sidebar */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-slate-900 flex items-center justify-between px-4 z-40 border-b border-slate-800">
         <div className="flex items-center space-x-2">
-          <Building2 className="w-6 h-6 text-blue-400" />
-          <span className="font-display font-bold text-white tracking-wider">CIVIL PORTAL</span>
+          {companySettings?.logoUrl ? (
+            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain rounded" />
+          ) : (
+            <Building2 className="w-6 h-6 text-blue-400" />
+          )}
+          <span className="font-display font-bold text-white tracking-wider">
+            {companySettings?.companyName || "PRAKTIKUM"}
+          </span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
