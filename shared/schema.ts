@@ -54,3 +54,21 @@ export type UpdateApplicationRequest = { status: "applied" | "interviewing" | "o
 
 export type InternshipResponse = Internship;
 export type ApplicationResponse = Application & { internship?: Internship };
+
+// Company Settings
+export const companySettings = pgTable("company_settings", {
+  id: serial("id").primaryKey(),
+  companyName: text("company_name").notNull().default(""),
+  logoUrl: text("logo_url"),
+  constructionSite: text("construction_site"),
+  address: text("address"),
+  phone: text("phone"),
+  email: text("email"),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertCompanySettingsSchema = createInsertSchema(companySettings).omit({ id: true, updatedAt: true });
+
+export type CompanySettings = typeof companySettings.$inferSelect;
+export type InsertCompanySettings = z.infer<typeof insertCompanySettingsSchema>;
+export type UpdateCompanySettingsRequest = Partial<InsertCompanySettings>;

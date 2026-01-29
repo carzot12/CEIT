@@ -4,6 +4,40 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+
+// Setup multer for logo uploads
+const uploadDir = path.join(process.cwd(), "client/public/uploads");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const logoStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, `logo-${Date.now()}${ext}`);
+  }
+});
+
+const upload = multer({
+  storage: logoStorage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = /jpeg|jpg|png|gif|svg|webp/;
+    const ext = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+    const mime = allowedTypes.test(file.mimetype);
+    if (ext && mime) {
+      cb(null, true);
+    } else {
+      cb(new Error("Only images are allowed"));
+    }
+  }
+});
 
 export async function registerRoutes(
   httpServer: Server,
@@ -68,6 +102,41 @@ export async function registerRoutes(
         });
       }
       throw err;
+    }
+  });
+
+  // Company Settings (Public GET for branding, Protected PUT for updates)
+  app.get(api.companySettings.get.path, async (req, res) => {
+    const settings = await storage.getCompanySettings();
+    res.json(settings);
+  });
+
+  app.put(api.companySettings.update.path, isAuthenticated, async (req: any, res) => {
+    try {
+      const input = api.companySettings.update.input.parse(req.body);
+      const updated = await storage.updateCompanySettings(input);
+      res.json(updated);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.post(api.companySettings.uploadLogo.path, isAuthenticated, upload.single("logo"), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No file uploaded" });
+      }
+      const logoUrl = `/uploads/${req.file.filename}`;
+      await storage.updateCompanySettings({ logoUrl });
+      res.json({ logoUrl });
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Upload failed" });
     }
   });
 

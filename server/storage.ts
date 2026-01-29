@@ -2,13 +2,16 @@ import { db } from "./db";
 import {
   internships,
   applications,
+  companySettings,
   type Internship,
   type InsertInternship,
   type Application,
   type InsertApplication,
   type CreateApplicationRequest,
   type UpdateApplicationRequest,
-  type ApplicationResponse
+  type ApplicationResponse,
+  type CompanySettings,
+  type UpdateCompanySettingsRequest
 } from "@shared/schema";
 import { eq, desc } from "drizzle-orm";
 // Re-export auth storage
@@ -24,6 +27,10 @@ export interface IStorage {
   getApplications(userId: string): Promise<ApplicationResponse[]>;
   createApplication(userId: string, application: CreateApplicationRequest): Promise<Application>;
   updateApplication(id: number, userId: string, update: UpdateApplicationRequest): Promise<Application | undefined>;
+
+  // Company Settings
+  getCompanySettings(): Promise<CompanySettings | null>;
+  updateCompanySettings(settings: UpdateCompanySettingsRequest): Promise<CompanySettings>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -68,6 +75,29 @@ export class DatabaseStorage implements IStorage {
       .where(eq(applications.id, id)) // In a real app, also check userId for ownership safety
       .returning();
     return updatedApp;
+  }
+
+  async getCompanySettings(): Promise<CompanySettings | null> {
+    const [settings] = await db.select().from(companySettings).limit(1);
+    return settings || null;
+  }
+
+  async updateCompanySettings(settings: UpdateCompanySettingsRequest): Promise<CompanySettings> {
+    const existing = await this.getCompanySettings();
+    if (existing) {
+      const [updated] = await db
+        .update(companySettings)
+        .set({ ...settings, updatedAt: new Date() })
+        .where(eq(companySettings.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      const [created] = await db
+        .insert(companySettings)
+        .values(settings as any)
+        .returning();
+      return created;
+    }
   }
 }
 

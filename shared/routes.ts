@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertInternshipSchema, insertApplicationSchema, internships, applications } from './schema';
+import { insertInternshipSchema, insertApplicationSchema, internships, applications, companySettings, insertCompanySettingsSchema } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -63,6 +63,34 @@ export const api = {
         400: errorSchemas.validation,
         401: errorSchemas.unauthorized,
         404: errorSchemas.notFound,
+      },
+    },
+  },
+  companySettings: {
+    get: {
+      method: 'GET' as const,
+      path: '/api/company-settings',
+      responses: {
+        200: z.custom<typeof companySettings.$inferSelect>().nullable(),
+      },
+    },
+    update: {
+      method: 'PUT' as const,
+      path: '/api/company-settings',
+      input: insertCompanySettingsSchema.partial(),
+      responses: {
+        200: z.custom<typeof companySettings.$inferSelect>(),
+        400: errorSchemas.validation,
+        401: errorSchemas.unauthorized,
+      },
+    },
+    uploadLogo: {
+      method: 'POST' as const,
+      path: '/api/company-settings/logo',
+      responses: {
+        200: z.object({ logoUrl: z.string() }),
+        400: errorSchemas.validation,
+        401: errorSchemas.unauthorized,
       },
     },
   },
