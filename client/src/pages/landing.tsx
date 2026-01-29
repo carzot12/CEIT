@@ -36,11 +36,11 @@ export default function Landing() {
                   </Button>
                 </Link>
               ) : (
-                <Link href="/api/login">
-                  <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-50 font-medium">
+                <a href="/api/login">
+                  <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-50 font-medium" data-testid="button-login">
                     Student Login
                   </Button>
-                </Link>
+                </a>
               )}
             </div>
           </div>
@@ -93,12 +93,12 @@ export default function Landing() {
                     </Button>
                   </Link>
                 ) : (
-                  <Link href="/api/login">
-                    <Button size="lg" className="h-14 px-8 text-lg bg-blue-600 hover:bg-blue-700 shadow-xl shadow-blue-600/20">
+                  <a href="/api/login">
+                    <Button size="lg" className="h-14 px-8 text-lg bg-blue-600 hover:bg-blue-700 shadow-xl shadow-blue-600/20" data-testid="button-start-career">
                       Start Your Career
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
-                  </Link>
+                  </a>
                 )}
                 
                 <Button variant="outline" size="lg" className="h-14 px-8 text-lg border-slate-300 text-slate-700 hover:bg-white hover:border-slate-400">
