@@ -39,7 +39,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const NavContent = () => (
     <div className="flex flex-col h-full bg-slate-900 text-white">
       <div className="p-6 border-b border-slate-800">
-        <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+        <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity" data-testid="link-logo">
           {companySettings?.logoUrl ? (
             <img src={companySettings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded" />
           ) : (
@@ -60,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {navigation.map((item) => {
           const isActive = location === item.href;
           return (
-            <Link key={item.name} href={item.href}>
+            <Link key={item.name} href={item.href} data-testid={`nav-link-${item.href.replace('/', '')}`}>
               <div
                 className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer ${
                   isActive 
@@ -94,6 +94,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           variant="outline" 
           className="w-full justify-start text-red-400 hover:text-red-300 hover:bg-red-950/30 border-slate-700"
           onClick={() => logout()}
+          data-testid="button-sign-out"
         >
           <LogOut className="w-4 h-4 mr-2" />
           Sign Out
@@ -123,7 +124,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="text-white hover:bg-slate-800">
+            <Button variant="ghost" size="icon" className="text-white hover:bg-slate-800" data-testid="button-mobile-menu">
               <Menu className="w-6 h-6" />
             </Button>
           </SheetTrigger>
