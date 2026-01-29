@@ -25,9 +25,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Praktikumsstellen", href: "/internships", icon: Briefcase },
-    { name: "Meine Bewerbungen", href: "/applications", icon: HardHat },
-    { name: "Einstellungen", href: "/settings", icon: Settings },
+    { name: "Internships", href: "/internships", icon: Briefcase },
+    { name: "My Applications", href: "/applications", icon: HardHat },
+    { name: "Settings", href: "/settings", icon: Settings },
   ];
 
   const NavContent = () => (
@@ -41,10 +41,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           )}
           <div>
             <h1 className="text-lg font-bold font-display uppercase tracking-wider text-white">
-              {companySettings?.companyName || "Praktikum"}
+              {companySettings?.companyName || "Internship"}
             </h1>
             <p className="text-xs text-slate-400">
-              {companySettings?.constructionSite || "Bauingenieurwesen"}
+              {companySettings?.constructionSite || "Civil Engineering"}
             </p>
           </div>
         </Link>
@@ -112,7 +112,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Building2 className="w-6 h-6 text-blue-400" />
           )}
           <span className="font-display font-bold text-white tracking-wider">
-            {companySettings?.companyName || "PRAKTIKUM"}
+            {companySettings?.companyName || "INTERNSHIP"}
           </span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>

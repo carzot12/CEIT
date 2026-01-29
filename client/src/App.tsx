@@ -48,9 +48,9 @@ function Router() {
 
   return (
     <Switch>
-      {/* Public Route */}
+      {/* Root Route - redirect to login if not authenticated */}
       <Route path="/">
-        {user ? <Dashboard /> : <Landing />}
+        {user ? <Dashboard /> : (() => { window.location.href = "/api/login"; return null; })()}
       </Route>
 
       {/* Protected Routes */}

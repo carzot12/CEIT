@@ -48,10 +48,10 @@ export default function SettingsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/company-settings"] });
-      toast({ title: "Einstellungen gespeichert", description: "Ihre Firmeninformationen wurden aktualisiert." });
+      toast({ title: "Settings saved", description: "Your company information has been updated." });
     },
     onError: () => {
-      toast({ title: "Fehler", description: "Einstellungen konnten nicht gespeichert werden.", variant: "destructive" });
+      toast({ title: "Error", description: "Settings could not be saved.", variant: "destructive" });
     },
   });
 
@@ -71,10 +71,10 @@ export default function SettingsPage() {
       queryClient.invalidateQueries({ queryKey: ["/api/company-settings"] });
       setLogoFile(null);
       setLogoPreview(null);
-      toast({ title: "Logo hochgeladen", description: "Ihr Firmenlogo wurde aktualisiert." });
+      toast({ title: "Logo uploaded", description: "Your company logo has been updated." });
     },
     onError: () => {
-      toast({ title: "Fehler", description: "Logo konnte nicht hochgeladen werden.", variant: "destructive" });
+      toast({ title: "Error", description: "Logo could not be uploaded.", variant: "destructive" });
     },
   });
 
@@ -122,7 +122,7 @@ export default function SettingsPage() {
           </Link>
           <div className="flex items-center gap-3">
             <Building2 className="h-6 w-6 text-primary" />
-            <h1 className="text-xl font-semibold">Firmeneinstellungen</h1>
+            <h1 className="text-xl font-semibold">Company Settings</h1>
           </div>
         </div>
       </header>
@@ -130,8 +130,8 @@ export default function SettingsPage() {
       <main className="max-w-4xl mx-auto p-6 space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Firmenlogo</CardTitle>
-            <CardDescription>Laden Sie Ihr Firmenlogo hoch. Es wird auf der Startseite und beim Login angezeigt.</CardDescription>
+            <CardTitle>Company Logo</CardTitle>
+            <CardDescription>Upload your company logo. It will be displayed on the homepage and login.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center gap-6">
@@ -150,7 +150,7 @@ export default function SettingsPage() {
                   className="max-w-xs"
                   data-testid="input-logo"
                 />
-                <p className="text-sm text-muted-foreground">JPG, PNG, SVG oder WebP. Max 5MB.</p>
+                <p className="text-sm text-muted-foreground">JPG, PNG, SVG or WebP. Max 5MB.</p>
                 {logoFile && (
                   <Button
                     onClick={handleLogoUpload}
@@ -162,7 +162,7 @@ export default function SettingsPage() {
                     ) : (
                       <Upload className="h-4 w-4 mr-2" />
                     )}
-                    Logo hochladen
+                    Upload Logo
                   </Button>
                 )}
               </div>
@@ -172,41 +172,41 @@ export default function SettingsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Firmeninformationen</CardTitle>
-            <CardDescription>Diese Informationen werden auf der Startseite angezeigt.</CardDescription>
+            <CardTitle>Company Information</CardTitle>
+            <CardDescription>This information will be displayed on the homepage.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="companyName">Firmenname</Label>
+                  <Label htmlFor="companyName">Company Name</Label>
                   <Input
                     id="companyName"
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                    placeholder="z.B. Bauunternehmen Müller GmbH"
+                    placeholder="e.g. ABC Construction Ltd."
                     data-testid="input-company-name"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="constructionSite">Baustelle / Projekt</Label>
+                  <Label htmlFor="constructionSite">Construction Site / Project</Label>
                   <Input
                     id="constructionSite"
                     value={formData.constructionSite}
                     onChange={(e) => setFormData({ ...formData, constructionSite: e.target.value })}
-                    placeholder="z.B. Neubau Wohnanlage Musterstraße"
+                    placeholder="e.g. Downtown Bridge Project"
                     data-testid="input-construction-site"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="address">Adresse</Label>
+                <Label htmlFor="address">Address</Label>
                 <Textarea
                   id="address"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  placeholder="Straße, PLZ Ort"
+                  placeholder="Street, City, ZIP Code"
                   rows={2}
                   data-testid="input-address"
                 />
@@ -214,24 +214,24 @@ export default function SettingsPage() {
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Telefon</Label>
+                  <Label htmlFor="phone">Phone</Label>
                   <Input
                     id="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+49 123 456789"
+                    placeholder="+1 234 567 890"
                     data-testid="input-phone"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">E-Mail</Label>
+                  <Label htmlFor="email">Email</Label>
                   <Input
                     id="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="info@firma.de"
+                    placeholder="info@company.com"
                     data-testid="input-email"
                   />
                 </div>
@@ -248,7 +248,7 @@ export default function SettingsPage() {
                   ) : (
                     <Save className="h-4 w-4 mr-2" />
                   )}
-                  Einstellungen speichern
+                  Save Settings
                 </Button>
               </div>
             </form>
