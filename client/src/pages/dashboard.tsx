@@ -132,7 +132,7 @@ export default function Dashboard() {
                   <Briefcase className="w-12 h-12 mx-auto mb-4 opacity-20" />
                   <p>You haven't applied to any internships yet.</p>
                   <Link href="/internships">
-                    <Button variant="link" className="text-blue-600">Start browsing</Button>
+                    <Button variant="ghost" className="text-blue-600">Start browsing</Button>
                   </Link>
                 </div>
               )}

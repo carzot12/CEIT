@@ -72,3 +72,59 @@ export const insertCompanySettingsSchema = createInsertSchema(companySettings).o
 export type CompanySettings = typeof companySettings.$inferSelect;
 export type InsertCompanySettings = z.infer<typeof insertCompanySettingsSchema>;
 export type UpdateCompanySettingsRequest = Partial<InsertCompanySettings>;
+
+// Time Entries (Daily time tracking)
+export const timeEntries = pgTable("time_entries", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  date: timestamp("date").notNull(),
+  startTime: text("start_time").notNull(), // HH:MM format
+  endTime: text("end_time"), // HH:MM format
+  breakMinutes: integer("break_minutes").default(0),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertTimeEntrySchema = createInsertSchema(timeEntries).omit({ id: true, createdAt: true, updatedAt: true, userId: true });
+export type TimeEntry = typeof timeEntries.$inferSelect;
+export type InsertTimeEntry = z.infer<typeof insertTimeEntrySchema>;
+export type CreateTimeEntryRequest = Omit<InsertTimeEntry, 'userId'>;
+export type UpdateTimeEntryRequest = Partial<CreateTimeEntryRequest>;
+
+// Todos
+export const todos = pgTable("todos", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  completed: boolean("completed").default(false),
+  dueDate: timestamp("due_date"),
+  priority: text("priority", { enum: ["low", "medium", "high"] }).default("medium"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertTodoSchema = createInsertSchema(todos).omit({ id: true, createdAt: true, updatedAt: true, userId: true });
+export type Todo = typeof todos.$inferSelect;
+export type InsertTodo = z.infer<typeof insertTodoSchema>;
+export type CreateTodoRequest = Omit<InsertTodo, 'userId'>;
+export type UpdateTodoRequest = Partial<CreateTodoRequest>;
+
+// Daily Logs (Logbook entries)
+export const dailyLogs = pgTable("daily_logs", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  date: timestamp("date").notNull(),
+  learned: text("learned"), // What was learned today
+  challenges: text("challenges"), // Challenges faced
+  problems: text("problems"), // Problems encountered
+  notes: text("notes"), // General notes
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertDailyLogSchema = createInsertSchema(dailyLogs).omit({ id: true, createdAt: true, updatedAt: true, userId: true });
+export type DailyLog = typeof dailyLogs.$inferSelect;
+export type InsertDailyLog = z.infer<typeof insertDailyLogSchema>;
+export type CreateDailyLogRequest = Omit<InsertDailyLog, 'userId'>;
+export type UpdateDailyLogRequest = Partial<CreateDailyLogRequest>;

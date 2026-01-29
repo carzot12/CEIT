@@ -163,6 +163,153 @@ export async function registerRoutes(
     }
   });
 
+  // Time Entries
+  app.get("/api/time-entries", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const entries = await storage.getTimeEntries(userId);
+    res.json(entries);
+  });
+
+  app.post("/api/time-entries", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { date, startTime, endTime, breakMinutes, notes } = req.body;
+      const entry = await storage.createTimeEntry(userId, {
+        date: new Date(date),
+        startTime,
+        endTime,
+        breakMinutes: breakMinutes || 0,
+        notes,
+      });
+      res.status(201).json(entry);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Creation failed" });
+    }
+  });
+
+  app.put("/api/time-entries/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { date, startTime, endTime, breakMinutes, notes } = req.body;
+      const updated = await storage.updateTimeEntry(Number(req.params.id), userId, {
+        date: date ? new Date(date) : undefined,
+        startTime,
+        endTime,
+        breakMinutes,
+        notes,
+      });
+      if (!updated) {
+        return res.status(404).json({ message: "Time entry not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });
+    }
+  });
+
+  app.delete("/api/time-entries/:id", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    await storage.deleteTimeEntry(Number(req.params.id), userId);
+    res.status(204).send();
+  });
+
+  // Todos
+  app.get("/api/todos", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const todos = await storage.getTodos(userId);
+    res.json(todos);
+  });
+
+  app.post("/api/todos", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { title, priority, dueDate } = req.body;
+      const todo = await storage.createTodo(userId, {
+        title,
+        priority: priority || "medium",
+        dueDate: dueDate ? new Date(dueDate) : null,
+      });
+      res.status(201).json(todo);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Creation failed" });
+    }
+  });
+
+  app.put("/api/todos/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { title, completed, priority, dueDate } = req.body;
+      const updated = await storage.updateTodo(Number(req.params.id), userId, {
+        title,
+        completed,
+        priority,
+        dueDate: dueDate ? new Date(dueDate) : undefined,
+      });
+      if (!updated) {
+        return res.status(404).json({ message: "Todo not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });
+    }
+  });
+
+  app.delete("/api/todos/:id", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    await storage.deleteTodo(Number(req.params.id), userId);
+    res.status(204).send();
+  });
+
+  // Daily Logs
+  app.get("/api/daily-logs", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const logs = await storage.getDailyLogs(userId);
+    res.json(logs);
+  });
+
+  app.post("/api/daily-logs", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { date, learned, challenges, problems, notes } = req.body;
+      const log = await storage.createDailyLog(userId, {
+        date: new Date(date),
+        learned,
+        challenges,
+        problems,
+        notes,
+      });
+      res.status(201).json(log);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Creation failed" });
+    }
+  });
+
+  app.put("/api/daily-logs/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { date, learned, challenges, problems, notes } = req.body;
+      const updated = await storage.updateDailyLog(Number(req.params.id), userId, {
+        date: date ? new Date(date) : undefined,
+        learned,
+        challenges,
+        problems,
+        notes,
+      });
+      if (!updated) {
+        return res.status(404).json({ message: "Daily log not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });
+    }
+  });
+
+  app.delete("/api/daily-logs/:id", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    await storage.deleteDailyLog(Number(req.params.id), userId);
+    res.status(204).send();
+  });
+
   // Seed Data
   await seedDatabase();
 

@@ -8,7 +8,10 @@ import {
   LogOut, 
   Menu,
   HardHat,
-  Settings
+  Settings,
+  Clock,
+  ListTodo,
+  BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -27,6 +30,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Internships", href: "/internships", icon: Briefcase },
     { name: "My Applications", href: "/applications", icon: HardHat },
+    { name: "Time Tracking", href: "/time-tracking", icon: Clock },
+    { name: "Daily Logbook", href: "/daily-log", icon: BookOpen },
+    { name: "Todos", href: "/todos", icon: ListTodo },
     { name: "Settings", href: "/settings", icon: Settings },
   ];
 
