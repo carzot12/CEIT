@@ -4,6 +4,13 @@
 
 An English-language internship tracking platform for civil engineering students. The application allows students to browse internship opportunities, submit applications, and track their application status through a Kanban-style board. It features a modern React frontend with a Node.js/Express backend, PostgreSQL database, and Replit OAuth authentication.
 
+### Core Features
+- **Time Tracking**: Daily work hours with start/end times, break duration, automatic overtime calculation (8h standard)
+- **To-Do Lists**: Task management with priority levels (low/medium/high), due dates, completion tracking
+- **Daily Logbook**: Document learning experiences, challenges faced, and problems encountered during internship
+- **Internship Applications**: Browse and apply to internships with Kanban-style status tracking
+- **Company Settings**: Customizable branding with logo upload and construction site details
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
