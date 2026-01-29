@@ -5,22 +5,22 @@
 @tailwind utilities;
 
 :root {
-  /* Civil Engineering Theme: Structural Blue & Concrete Gray */
-  --background: 210 20% 98%; /* Concrete White */
-  --foreground: 215 28% 17%; /* Dark Steel */
+  /* New Professional Theme: Deep Navy & Slate */
+  --background: 210 20% 98%; 
+  --foreground: 222 47% 11%;
 
   --card: 0 0% 100%;
-  --card-foreground: 215 28% 17%;
+  --card-foreground: 222 47% 11%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 215 28% 17%;
+  --popover-foreground: 222 47% 11%;
 
-  /* Strong Structural Blue */
-  --primary: 215 80% 40%;
+  /* Deep Navy Blue */
+  --primary: 222 47% 20%;
   --primary-foreground: 210 40% 98%;
 
-  /* Safety Orange Accent */
-  --secondary: 25 95% 53%;
+  /* Slate Accent */
+  --secondary: 215 25% 40%;
   --secondary-foreground: 210 40% 98%;
 
   --muted: 210 20% 96%;
