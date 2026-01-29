@@ -2,7 +2,7 @@
 
 ## Overview
 
-A German-language internship tracking platform for civil engineering students. The application allows students to browse internship opportunities, submit applications, and track their application status through a Kanban-style board. It features a modern React frontend with a Node.js/Express backend, PostgreSQL database, and Replit OAuth authentication.
+An English-language internship tracking platform for civil engineering students. The application allows students to browse internship opportunities, submit applications, and track their application status through a Kanban-style board. It features a modern React frontend with a Node.js/Express backend, PostgreSQL database, and Replit OAuth authentication.
 
 ## User Preferences
 

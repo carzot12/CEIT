@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
 
 import NotFound from "@/pages/not-found";
+import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import InternshipsPage from "@/pages/internships";
 import InternshipDetailPage from "@/pages/internship-detail";
@@ -51,9 +52,9 @@ function Router() {
 
   return (
     <Switch>
-      {/* Root Route - redirect to login if not authenticated, or onboarding if profile incomplete */}
+      {/* Root Route - show landing for unauthenticated, onboarding for new users, dashboard for existing */}
       <Route path="/">
-        {user ? (user.profileCompleted ? <Dashboard /> : <OnboardingPage />) : (() => { window.location.href = "/api/login"; return null; })()}
+        {user ? (user.profileCompleted ? <Dashboard /> : <OnboardingPage />) : <Landing />}
       </Route>
 
       {/* Protected Routes */}
