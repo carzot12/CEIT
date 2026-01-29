@@ -7,12 +7,12 @@ import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
 
 import NotFound from "@/pages/not-found";
-import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import InternshipsPage from "@/pages/internships";
 import InternshipDetailPage from "@/pages/internship-detail";
 import ApplicationsPage from "@/pages/applications";
 import SettingsPage from "@/pages/settings";
+import OnboardingPage from "@/pages/onboarding";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user, isLoading } = useAuth();
@@ -26,10 +26,13 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
   }
 
   if (!user) {
-    // In a real app we might redirect, but for this flow the backend handles auth redirect
-    // or we show the landing page. Here we'll redirect to login API.
     window.location.href = "/api/login";
     return null;
+  }
+
+  // Check if user has completed onboarding
+  if (!user.profileCompleted) {
+    return <OnboardingPage />;
   }
 
   return <Component />;
@@ -48,9 +51,9 @@ function Router() {
 
   return (
     <Switch>
-      {/* Root Route - redirect to login if not authenticated */}
+      {/* Root Route - redirect to login if not authenticated, or onboarding if profile incomplete */}
       <Route path="/">
-        {user ? <Dashboard /> : (() => { window.location.href = "/api/login"; return null; })()}
+        {user ? (user.profileCompleted ? <Dashboard /> : <OnboardingPage />) : (() => { window.location.href = "/api/login"; return null; })()}
       </Route>
 
       {/* Protected Routes */}

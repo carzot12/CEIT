@@ -24,7 +24,7 @@ export default function InternshipsPage() {
   });
 
   // Extract unique locations for filter
-  const locations = [...new Set(internships?.map(i => i.location.split(',')[0].trim()))];
+  const locations = Array.from(new Set(internships?.map(i => i.location.split(',')[0].trim())));
 
   return (
     <Layout>

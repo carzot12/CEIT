@@ -21,6 +21,13 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  // Onboarding fields
+  profileCompleted: timestamp("profile_completed"),
+  university: varchar("university"),
+  studyProgram: varchar("study_program"),
+  internshipStart: timestamp("internship_start"),
+  internshipEnd: timestamp("internship_end"),
+  supervisor: varchar("supervisor"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

@@ -3,6 +3,7 @@ import {
   internships,
   applications,
   companySettings,
+  users,
   type Internship,
   type InsertInternship,
   type Application,
@@ -11,7 +12,8 @@ import {
   type UpdateApplicationRequest,
   type ApplicationResponse,
   type CompanySettings,
-  type UpdateCompanySettingsRequest
+  type UpdateCompanySettingsRequest,
+  type User
 } from "@shared/schema";
 import { eq, desc } from "drizzle-orm";
 // Re-export auth storage
@@ -31,6 +33,9 @@ export interface IStorage {
   // Company Settings
   getCompanySettings(): Promise<CompanySettings | null>;
   updateCompanySettings(settings: UpdateCompanySettingsRequest): Promise<CompanySettings>;
+
+  // User Profile
+  updateUserProfile(userId: string, profile: Partial<User>): Promise<User | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -98,6 +103,15 @@ export class DatabaseStorage implements IStorage {
         .returning();
       return created;
     }
+  }
+
+  async updateUserProfile(userId: string, profile: Partial<User>): Promise<User | undefined> {
+    const [updated] = await db
+      .update(users)
+      .set({ ...profile, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return updated;
   }
 }
 
