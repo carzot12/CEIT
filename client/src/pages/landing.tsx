@@ -79,7 +79,7 @@ export default function Landing() {
                   
                   <h1 className="font-display font-bold mb-4 leading-none">
                     <span className="text-4xl md:text-5xl block">Document Your</span>
-                    <span className="text-gradient block text-6xl md:text-[6rem] tracking-wide" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>JOURNEY</span>
+                    <span className="text-gradient block text-7xl md:text-[7rem] tracking-[0.15em]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>JOURNEY</span>
                   </h1>
                   
                   <p className="text-base text-muted-foreground mb-6 max-w-md leading-relaxed">
