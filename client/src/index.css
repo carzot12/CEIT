@@ -140,18 +140,17 @@
     position: absolute;
     bottom: 8px;
     right: 8px;
-    width: 55px;
-    height: 55px;
+    width: 28px;
+    height: 65px;
     background: 
-      linear-gradient(-70deg, 
-        transparent 0%, transparent 10%,
-        hsl(25 95% 55% / 0.5) 10%, hsl(25 95% 55% / 0.5) 25%,
-        transparent 25%, transparent 35%,
-        hsl(25 95% 55% / 0.65) 35%, hsl(25 95% 55% / 0.65) 50%,
-        transparent 50%, transparent 60%,
-        hsl(25 95% 55% / 0.8) 60%, hsl(25 95% 55% / 0.8) 75%,
-        transparent 75%
+      linear-gradient(to bottom, 
+        hsl(25 95% 55% / 0.5) 0%, hsl(25 95% 55% / 0.5) 28%,
+        transparent 28%, transparent 36%,
+        hsl(25 95% 55% / 0.65) 36%, hsl(25 95% 55% / 0.65) 64%,
+        transparent 64%, transparent 72%,
+        hsl(25 95% 55% / 0.8) 72%, hsl(25 95% 55% / 0.8) 100%
       );
+    transform: skewX(-12deg);
   }
 }
 
