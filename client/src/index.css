@@ -131,6 +131,25 @@
     transform: rotate(15deg);
     z-index: -1;
   }
+  .diagonal-bars {
+    position: relative;
+    overflow: hidden;
+  }
+  .diagonal-bars::before {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 60px;
+    height: 80px;
+    background: repeating-linear-gradient(
+      -70deg,
+      hsl(25 95% 55% / 0.7),
+      hsl(25 95% 55% / 0.7) 12px,
+      transparent 12px,
+      transparent 20px
+    );
+  }
 }
 
 /* Grid layout utilities */

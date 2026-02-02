@@ -105,7 +105,7 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80"
+                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80 diagonal-bars"
               >
                 <Clock className="w-7 h-7 text-primary mb-2" />
                 <h3 className="font-display font-bold">Time Tracking</h3>
@@ -116,11 +116,11 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="border-b border-l border-border p-5 bg-primary flex items-center justify-center"
+                className="border-b border-l border-border p-5 bg-card/80 flex items-center justify-center diagonal-bars"
               >
                 <div className="text-center">
-                  <p className="font-display font-bold text-xl text-primary-foreground">And Much</p>
-                  <p className="font-display font-bold text-xl text-primary-foreground">More...</p>
+                  <p className="font-display font-bold text-xl">And Much</p>
+                  <p className="font-display font-bold text-xl">More...</p>
                 </div>
               </motion.div>
 
@@ -128,7 +128,7 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end"
+                className="border-b border-l border-border p-5 flex flex-col justify-end diagonal-bars"
               >
                 <ListTodo className="w-7 h-7 text-primary mb-2" />
                 <h3 className="font-display font-bold">Task Lists</h3>
@@ -139,7 +139,7 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80"
+                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80 diagonal-bars"
               >
                 <BookOpen className="w-7 h-7 text-primary mb-2" />
                 <h3 className="font-display font-bold">Daily Logbook</h3>
