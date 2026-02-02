@@ -95,17 +95,17 @@ export default function Landing() {
             >
               <div className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8">
                 <Sparkles className="w-4 h-4" />
-                Made for Civil Engineering Students
+                Internship Logbook
               </div>
               
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                Your Internship
-                <span className="text-gradient block">Journey, Documented</span>
+                Document Your
+                <span className="text-gradient block">Internship Journey</span>
               </h1>
               
               <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-                Track your work hours, manage daily tasks, and capture everything you learn. 
-                Build a comprehensive record of your growth.
+                Track your work hours, manage daily tasks, and capture everything you learn 
+                throughout your civil engineering internship. Everything in one place.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
