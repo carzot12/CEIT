@@ -61,7 +61,7 @@ export default function Landing() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-6 absolute top-6 left-6">
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-6 absolute top-2 left-6">
                   Internship Tool
                 </p>
                 
