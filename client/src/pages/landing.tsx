@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock, BookOpen, ListTodo, Ruler } from "lucide-react";
+import { ArrowRight, Clock, BookOpen, ListTodo, Ruler, Building2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -59,84 +59,142 @@ export default function Landing() {
         </div>
       </nav>
 
-      {/* Hero Section - Compact */}
-      <section className="pt-20 pb-12">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-3">
-                Internship Logbook
-              </p>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4 leading-tight">
-                Document Your <span className="text-gradient">Journey</span>
-              </h1>
-              
-              <p className="text-lg text-muted-foreground mb-8 max-w-lg leading-relaxed">
-                Track your work hours, manage daily tasks, and capture everything 
-                you learn throughout your civil engineering internship.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                {user ? (
-                  <Link href="/dashboard">
-                    <Button size="lg" className="h-12 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90" data-testid="button-go-dashboard">
-                      Go to Dashboard
-                      <ArrowRight className="w-5 h-5 ml-2" />
-                    </Button>
-                  </Link>
-                ) : (
-                  <a href="/api/login">
-                    <Button size="lg" className="h-12 px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90" data-testid="button-get-started">
-                      Get Started
-                      <ArrowRight className="w-5 h-5 ml-2" />
-                    </Button>
-                  </a>
-                )}
-              </div>
-            </motion.div>
+      {/* Hero Section with Grid */}
+      <section className="pt-14">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[50vh]">
+            {/* Left Column - Text */}
+            <div className="lg:col-span-7 p-6 lg:p-12 flex flex-col justify-center border-r border-border relative">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="absolute top-6 left-6 w-12 h-12 bg-primary opacity-80" />
+                
+                <div className="relative z-10">
+                  <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-3">
+                    Internship Logbook
+                  </p>
+                  
+                  <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 leading-tight">
+                    Document Your <span className="text-gradient">Journey</span>
+                  </h1>
+                  
+                  <p className="text-base text-muted-foreground mb-6 max-w-md leading-relaxed">
+                    Track your work hours, manage daily tasks, and capture everything 
+                    you learn throughout your civil engineering internship.
+                  </p>
+                  
+                  <div className="flex gap-4">
+                    {user ? (
+                      <Link href="/dashboard">
+                        <Button size="lg" className="h-11 px-6 bg-secondary text-secondary-foreground hover:bg-secondary/90" data-testid="button-go-dashboard">
+                          Go to Dashboard
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Button>
+                      </Link>
+                    ) : (
+                      <a href="/api/login">
+                        <Button size="lg" className="h-11 px-6 bg-secondary text-secondary-foreground hover:bg-secondary/90" data-testid="button-get-started">
+                          Get Started
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Button>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Right Column - Feature Boxes */}
+            <div className="lg:col-span-5 grid grid-cols-2 grid-rows-2">
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.2 }}
+                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80"
+              >
+                <Clock className="w-7 h-7 text-primary mb-2" />
+                <h3 className="font-display font-bold">Time Tracking</h3>
+                <p className="text-xs text-muted-foreground mt-1">Log daily hours</p>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="border-b border-l border-border p-5 bg-primary flex items-center justify-center"
+              >
+                <div className="text-center">
+                  <p className="text-xs uppercase tracking-widest text-primary-foreground/70">Civil</p>
+                  <p className="font-display font-bold text-xl text-primary-foreground">Engineering</p>
+                </div>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="border-b border-l border-border p-5 flex flex-col justify-end"
+              >
+                <ListTodo className="w-7 h-7 text-primary mb-2" />
+                <h3 className="font-display font-bold">Task Lists</h3>
+                <p className="text-xs text-muted-foreground mt-1">Stay organized</p>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80"
+              >
+                <BookOpen className="w-7 h-7 text-primary mb-2" />
+                <h3 className="font-display font-bold">Daily Logbook</h3>
+                <p className="text-xs text-muted-foreground mt-1">Document learning</p>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features - Compact */}
-      <section className="py-12 bg-card/80 backdrop-blur-sm border-y border-border">
+      {/* How It Works */}
+      <section className="py-12 bg-card/90 backdrop-blur-sm border-y border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-8"
+          >
+            <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-2">
+              Process
+            </p>
+            <h2 className="text-2xl font-display font-bold">
+              How It Works
+            </h2>
+          </motion.div>
+
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              {
-                icon: Clock,
-                title: "Time Tracking",
-                description: "Log daily hours with automatic overtime calculation"
-              },
-              {
-                icon: ListTodo,
-                title: "Task Management",
-                description: "Manage tasks with priority levels and due dates"
-              },
-              {
-                icon: BookOpen,
-                title: "Daily Logbook",
-                description: "Document learning and challenges you face"
-              }
-            ].map((feature, idx) => (
+              { step: "01", title: "Create Profile", description: "Enter your internship details and company info" },
+              { step: "02", title: "Log Daily", description: "Track hours, tasks, and document what you learn" },
+              { step: "03", title: "Review", description: "View summaries and export your record" }
+            ].map((item, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
                 className="flex items-start gap-4 p-4"
               >
-                <div className="w-10 h-10 bg-primary flex items-center justify-center flex-shrink-0">
-                  <feature.icon className="w-5 h-5 text-primary-foreground" />
+                <div className="w-12 h-12 bg-primary text-primary-foreground font-display font-bold text-lg flex items-center justify-center flex-shrink-0">
+                  {item.step}
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-lg">{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  <h3 className="font-display font-bold text-lg">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -144,7 +202,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Footer - Simple */}
+      {/* Footer */}
       <footer className="py-6 border-t border-border bg-background/80">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
