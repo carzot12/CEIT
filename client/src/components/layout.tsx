@@ -2,14 +2,14 @@ import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { 
-  Building2, 
   LayoutDashboard, 
   LogOut, 
   Menu,
   Settings,
   Clock,
   ListTodo,
-  BookOpen
+  BookOpen,
+  X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -33,38 +33,40 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   const NavContent = () => (
-    <div className="flex flex-col h-full bg-slate-900 text-white">
-      <div className="p-6 border-b border-slate-800">
-        <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity" data-testid="link-logo">
+    <div className="flex flex-col h-full">
+      <div className="p-6">
+        <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
           {companySettings?.logoUrl ? (
-            <img src={companySettings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded" />
+            <img src={companySettings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded-xl" />
           ) : (
-            <Building2 className="w-8 h-8 text-blue-400" />
+            <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-white" />
+            </div>
           )}
           <div>
-            <h1 className="text-lg font-bold font-display uppercase tracking-wider text-white">
-              {companySettings?.companyName || "Internship"}
+            <h1 className="text-lg font-bold text-foreground">
+              {companySettings?.companyName || "Logbuch"}
             </h1>
-            <p className="text-xs text-slate-400">
-              {companySettings?.constructionSite || "Civil Engineering"}
+            <p className="text-xs text-muted-foreground">
+              {companySettings?.constructionSite || "Praktikum"}
             </p>
           </div>
         </Link>
       </div>
 
-      <div className="flex-1 px-4 py-6 space-y-2">
+      <div className="flex-1 px-3 py-4 space-y-1">
         {navigation.map((item) => {
           const isActive = location === item.href;
           return (
             <Link key={item.name} href={item.href} data-testid={`nav-link-${item.href.replace('/', '')}`}>
               <div
-                className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer ${
                   isActive 
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-900/50" 
-                    : "text-slate-400 hover:text-white hover:bg-slate-800"
+                    ? "gradient-primary text-white shadow-lg shadow-primary/25" 
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
-                <item.icon className={`w-5 h-5 ${isActive ? "text-white" : "text-slate-500"}`} />
+                <item.icon className="w-5 h-5" />
                 <span className="font-medium">{item.name}</span>
               </div>
             </Link>
@@ -72,23 +74,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
         })}
       </div>
 
-      <div className="p-4 border-t border-slate-800">
-        <div className="flex items-center p-3 rounded-lg bg-slate-800/50 mb-3">
+      <div className="p-4 border-t border-border">
+        <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 mb-3">
           {user?.profileImageUrl ? (
-            <img src={user.profileImageUrl} alt="Profile" className="w-10 h-10 rounded-full border-2 border-slate-600" />
+            <img src={user.profileImageUrl} alt="Profile" className="w-10 h-10 rounded-full" />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white">
+            <div className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-white font-bold">
               {user?.firstName?.[0] || "U"}
             </div>
           )}
-          <div className="ml-3 overflow-hidden">
-            <p className="text-sm font-medium text-white truncate">{user?.firstName} {user?.lastName}</p>
-            <p className="text-xs text-slate-400 truncate">{user?.email}</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold text-foreground truncate">{user?.firstName} {user?.lastName}</p>
+            <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
           </div>
         </div>
         <Button 
-          variant="outline" 
-          className="w-full justify-start text-red-400 hover:text-red-300 hover:bg-red-950/30 border-slate-700"
+          variant="ghost" 
+          className="w-full justify-start text-muted-foreground hover:text-destructive"
           onClick={() => logout()}
           data-testid="button-sign-out"
         >
@@ -100,39 +102,43 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-background">
       {/* Desktop Sidebar */}
-      <div className="hidden md:block w-72 flex-shrink-0 fixed h-full z-30">
-        <NavContent />
+      <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col">
+        <div className="flex flex-col flex-1 border-r border-border bg-card">
+          <NavContent />
+        </div>
       </div>
 
-      {/* Mobile Sidebar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-slate-900 flex items-center justify-between px-4 z-40 border-b border-slate-800">
-        <div className="flex items-center space-x-2">
+      {/* Mobile Header */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 glass flex items-center justify-between px-4 z-40 border-b border-border">
+        <div className="flex items-center gap-3">
           {companySettings?.logoUrl ? (
-            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain rounded" />
+            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain rounded-lg" />
           ) : (
-            <Building2 className="w-6 h-6 text-blue-400" />
+            <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
+              <BookOpen className="w-4 h-4 text-white" />
+            </div>
           )}
-          <span className="font-display font-bold text-white tracking-wider">
-            {companySettings?.companyName || "INTERNSHIP"}
+          <span className="font-bold text-foreground">
+            {companySettings?.companyName || "Logbuch"}
           </span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="text-white hover:bg-slate-800" data-testid="button-mobile-menu">
-              <Menu className="w-6 h-6" />
+            <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
+              <Menu className="w-5 h-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-80 border-r-slate-800 bg-slate-900 text-white">
+          <SheetContent side="left" className="p-0 w-72 border-r border-border">
             <NavContent />
           </SheetContent>
         </Sheet>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 md:ml-72 flex flex-col min-h-screen">
-        <main className="flex-1 p-4 md:p-8 pt-20 md:pt-8 overflow-y-auto">
+      <div className="lg:pl-72">
+        <main className="min-h-screen p-4 lg:p-8 pt-20 lg:pt-8">
           {children}
         </main>
       </div>

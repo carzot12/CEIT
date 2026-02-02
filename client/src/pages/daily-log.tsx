@@ -134,17 +134,17 @@ export default function DailyLogPage() {
 
   return (
     <Layout>
-      <div className="space-y-8">
+      <div className="space-y-8 max-w-4xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-display font-bold text-slate-900" data-testid="text-page-title">
-              Daily Logbook
+            <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
+              Daily <span className="text-gradient">Logbook</span>
             </h1>
-            <p className="text-slate-500 mt-1">Document your daily learnings, challenges, and progress</p>
+            <p className="text-muted-foreground mt-1">Document your daily learnings, challenges, and progress</p>
           </div>
           <Button
             onClick={() => handleOpenForm()}
-            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20"
+            className="gradient-primary border-0 shadow-lg shadow-primary/20"
             data-testid="button-add-log"
           >
             <Plus className="mr-2 w-4 h-4" />
@@ -152,9 +152,9 @@ export default function DailyLogPage() {
           </Button>
         </div>
 
-        <Card className="border-slate-200">
+        <Card className="border-border/50">
           <CardHeader>
-            <CardTitle className="font-display text-xl text-slate-900">Log Entries</CardTitle>
+            <CardTitle className="text-xl font-bold">Log Entries</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? (

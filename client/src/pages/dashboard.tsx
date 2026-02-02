@@ -4,7 +4,7 @@ import { useTodos } from "@/hooks/use-todos";
 import { useDailyLogs } from "@/hooks/use-daily-logs";
 import { Layout } from "@/components/layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Clock, ListTodo, BookOpen, CheckCircle, ArrowUpRight } from "lucide-react";
+import { Clock, ListTodo, BookOpen, CheckCircle, ArrowRight, Plus } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -19,7 +19,6 @@ export default function Dashboard() {
 
   const isLoading = timeLoading || todosLoading || logsLoading;
 
-  // Calculate this week's hours
   const now = new Date();
   const weekStart = startOfWeek(now, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(now, { weekStartsOn: 1 });
@@ -38,16 +37,7 @@ export default function Dashboard() {
   }, 0);
 
   const weeklyOvertime = Math.max(0, weeklyHours - 40);
-
-  // Active todos count
   const activeTodos = todos?.filter(t => !t.completed) || [];
-  const completedTodosToday = todos?.filter(t => {
-    if (!t.completed) return false;
-    const today = format(new Date(), 'yyyy-MM-dd');
-    return t.updatedAt && format(new Date(t.updatedAt), 'yyyy-MM-dd') === today;
-  }) || [];
-
-  // Recent log entries
   const recentLogs = dailyLogs?.slice(0, 3) || [];
 
   const stats = [
@@ -56,35 +46,31 @@ export default function Dashboard() {
       value: `${weeklyHours.toFixed(1)}h`,
       subtitle: weeklyOvertime > 0 ? `+${weeklyOvertime.toFixed(1)}h overtime` : "of 40h target",
       icon: Clock,
-      color: "text-blue-600",
-      bg: "bg-blue-100",
+      gradient: "from-blue-500 to-cyan-500",
       href: "/time-tracking"
     },
     {
       title: "Active Tasks",
       value: activeTodos.length,
-      subtitle: `${completedTodosToday.length} completed today`,
+      subtitle: "pending completion",
       icon: ListTodo,
-      color: "text-orange-600",
-      bg: "bg-orange-100",
+      gradient: "from-orange-500 to-pink-500",
       href: "/todos"
     },
     {
       title: "Log Entries",
       value: dailyLogs?.length || 0,
-      subtitle: "Total documented days",
+      subtitle: "total documented",
       icon: BookOpen,
-      color: "text-green-600",
-      bg: "bg-green-100",
+      gradient: "from-violet-500 to-purple-500",
       href: "/daily-log"
     },
     {
-      title: "Time Entries",
+      title: "Days Tracked",
       value: timeEntries?.length || 0,
-      subtitle: "Days tracked",
+      subtitle: "time entries",
       icon: CheckCircle,
-      color: "text-purple-600",
-      bg: "bg-purple-100",
+      gradient: "from-emerald-500 to-teal-500",
       href: "/time-tracking"
     }
   ];
@@ -93,24 +79,30 @@ export default function Dashboard() {
 
   return (
     <Layout>
-      <div className="space-y-8">
+      <div className="space-y-8 max-w-6xl mx-auto">
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-display font-bold text-slate-900" data-testid="text-welcome">
-              Welcome back, {user.firstName}
-            </h1>
-            <p className="text-slate-500 mt-1">Track your internship progress and document your learning.</p>
+            <motion.h1 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-3xl md:text-4xl font-extrabold" 
+              data-testid="text-welcome"
+            >
+              Welcome back, <span className="text-gradient">{user.firstName}</span>
+            </motion.h1>
+            <p className="text-muted-foreground mt-1">Here's your internship progress overview</p>
           </div>
           <Link href="/daily-log">
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20" data-testid="button-add-log-entry">
+            <Button className="gradient-primary border-0 shadow-lg shadow-primary/20" data-testid="button-add-log-entry">
+              <Plus className="w-4 h-4 mr-2" />
               Add Log Entry
-              <ArrowUpRight className="ml-2 w-4 h-4" />
             </Button>
           </Link>
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.title}
@@ -119,22 +111,17 @@ export default function Dashboard() {
               transition={{ delay: i * 0.1 }}
             >
               <Link href={stat.href}>
-                <Card className="border-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer" data-testid={`card-stat-${stat.title.toLowerCase().replace(/\s+/g, '-')}`}>
-                  <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-                    <CardTitle className="text-sm font-medium text-slate-500 uppercase tracking-wide">
-                      {stat.title}
-                    </CardTitle>
-                    <div className={`p-2 rounded-lg ${stat.bg}`}>
-                      <stat.icon className={`w-4 h-4 ${stat.color}`} />
+                <Card className="border-border/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full" data-testid={`card-stat-${stat.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <CardContent className="p-5">
+                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center mb-4`}>
+                      <stat.icon className="w-5 h-5 text-white" />
                     </div>
-                  </CardHeader>
-                  <CardContent>
                     {isLoading ? (
-                      <Skeleton className="h-8 w-16" />
+                      <Skeleton className="h-8 w-16 mb-1" />
                     ) : (
-                      <div className="text-3xl font-bold font-display text-slate-900">{stat.value}</div>
+                      <div className="text-2xl font-extrabold">{stat.value}</div>
                     )}
-                    <p className="text-xs text-slate-400 mt-1">{stat.subtitle}</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1">{stat.title}</p>
                   </CardContent>
                 </Card>
               </Link>
@@ -142,85 +129,92 @@ export default function Dashboard() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-5 gap-6">
           {/* Active Todos */}
-          <Card className="col-span-1 lg:col-span-2 border-slate-200">
-            <CardHeader className="flex flex-row items-center justify-between gap-2">
-              <CardTitle className="font-display text-xl text-slate-900">Active Tasks</CardTitle>
+          <Card className="lg:col-span-3 border-border/50">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 pb-4">
+              <CardTitle className="text-xl font-bold">Active Tasks</CardTitle>
               <Link href="/todos">
-                <Button variant="ghost" size="sm" className="text-blue-600" data-testid="link-view-all-todos">
+                <Button variant="ghost" size="sm" className="text-primary" data-testid="link-view-all-todos">
                   View All
+                  <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
               </Link>
             </CardHeader>
             <CardContent>
               {todosLoading ? (
-                <div className="space-y-4">
-                  {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-full" />)}
+                <div className="space-y-3">
+                  {[1, 2, 3].map(i => <Skeleton key={i} className="h-14 w-full rounded-xl" />)}
                 </div>
               ) : activeTodos.length > 0 ? (
                 <div className="space-y-3">
                   {activeTodos.slice(0, 5).map((todo) => (
-                    <div key={todo.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100" data-testid={`dashboard-todo-${todo.id}`}>
+                    <div key={todo.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-xl" data-testid={`dashboard-todo-${todo.id}`}>
                       <div className="flex items-center gap-3">
-                        <div className={`w-2 h-2 rounded-full ${
-                          todo.priority === 'high' ? 'bg-red-500' :
-                          todo.priority === 'medium' ? 'bg-orange-500' : 'bg-green-500'
+                        <div className={`w-3 h-3 rounded-full ${
+                          todo.priority === 'high' ? 'bg-gradient-to-br from-red-500 to-pink-500' :
+                          todo.priority === 'medium' ? 'bg-gradient-to-br from-orange-500 to-amber-500' : 
+                          'bg-gradient-to-br from-emerald-500 to-green-500'
                         }`} />
-                        <span className="font-medium text-slate-900">{todo.title}</span>
+                        <span className="font-medium">{todo.title}</span>
                       </div>
                       {todo.dueDate && (
-                        <span className="text-xs text-slate-500">
-                          Due {format(new Date(todo.dueDate), 'MMM d')}
+                        <span className="text-xs text-muted-foreground bg-background px-2 py-1 rounded-lg">
+                          {format(new Date(todo.dueDate), 'MMM d')}
                         </span>
                       )}
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 text-slate-500">
-                  <ListTodo className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                  <p>No active tasks. Great job!</p>
+                <div className="text-center py-12">
+                  <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-4">
+                    <ListTodo className="w-8 h-8 text-muted-foreground" />
+                  </div>
+                  <p className="text-muted-foreground mb-4">No active tasks</p>
                   <Link href="/todos">
-                    <Button variant="ghost" className="text-blue-600 mt-2" data-testid="button-add-first-todo">Add a task</Button>
+                    <Button variant="outline" size="sm" data-testid="button-add-first-todo">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add a task
+                    </Button>
                   </Link>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          {/* Recent Log Entries */}
-          <Card className="bg-gradient-to-br from-slate-900 to-slate-800 text-white border-0">
-            <CardHeader className="flex flex-row items-center justify-between gap-2">
-              <CardTitle className="font-display text-xl text-white">Recent Logs</CardTitle>
+          {/* Recent Logs */}
+          <Card className="lg:col-span-2 border-border/50 gradient-primary text-white overflow-hidden">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 pb-4">
+              <CardTitle className="text-xl font-bold text-white">Recent Logs</CardTitle>
               <Link href="/daily-log">
-                <Button variant="ghost" size="sm" className="text-slate-300 hover:text-white" data-testid="link-view-all-logs">
+                <Button variant="ghost" size="sm" className="text-white/80 hover:text-white hover:bg-white/10" data-testid="link-view-all-logs">
                   View All
                 </Button>
               </Link>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent>
               {logsLoading ? (
-                <div className="space-y-4">
-                  {[1, 2].map(i => <Skeleton key={i} className="h-16 w-full bg-slate-700" />)}
+                <div className="space-y-3">
+                  {[1, 2].map(i => <Skeleton key={i} className="h-16 w-full rounded-xl bg-white/10" />)}
                 </div>
               ) : recentLogs.length > 0 ? (
-                recentLogs.map((log) => (
-                  <div key={log.id} className="p-3 bg-slate-800/50 rounded-lg border border-slate-700" data-testid={`dashboard-log-${log.id}`}>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs text-slate-400">
-                        {format(new Date(log.date), 'MMM d, yyyy')}
-                      </span>
+                <div className="space-y-3">
+                  {recentLogs.map((log) => (
+                    <div key={log.id} className="p-4 bg-white/10 rounded-xl backdrop-blur" data-testid={`dashboard-log-${log.id}`}>
+                      <div className="text-xs text-white/60 mb-2">
+                        {format(new Date(log.date), 'EEEE, MMM d')}
+                      </div>
+                      <p className="text-sm text-white/90 line-clamp-2">
+                        {log.learned || log.challenges || "No notes"}
+                      </p>
                     </div>
-                    <p className="text-sm text-slate-300 line-clamp-2">
-                      {log.learned || log.challenges || "No notes"}
-                    </p>
-                  </div>
-                ))
+                  ))}
+                </div>
               ) : (
-                <div className="text-center py-8 text-slate-400">
-                  <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-30" />
-                  <p className="text-sm">Start documenting your learning</p>
+                <div className="text-center py-8">
+                  <BookOpen className="w-10 h-10 mx-auto mb-3 text-white/30" />
+                  <p className="text-sm text-white/60">Start documenting</p>
                 </div>
               )}
             </CardContent>

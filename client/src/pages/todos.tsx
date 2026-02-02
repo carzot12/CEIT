@@ -20,9 +20,9 @@ import { format } from "date-fns";
 import type { Todo } from "@shared/schema";
 
 const priorityColors: Record<string, string> = {
-  low: "bg-slate-100 text-slate-700",
-  medium: "bg-yellow-100 text-yellow-700",
-  high: "bg-red-100 text-red-700",
+  low: "bg-gradient-to-br from-emerald-500 to-green-500 text-white",
+  medium: "bg-gradient-to-br from-orange-500 to-amber-500 text-white",
+  high: "bg-gradient-to-br from-red-500 to-pink-500 text-white",
 };
 
 export default function TodosPage() {
@@ -137,17 +137,17 @@ export default function TodosPage() {
 
   return (
     <Layout>
-      <div className="space-y-8">
+      <div className="space-y-8 max-w-4xl mx-auto">
         <div>
-          <h1 className="text-3xl font-display font-bold text-slate-900" data-testid="text-page-title">
-            Todo List
+          <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
+            Todo <span className="text-gradient">List</span>
           </h1>
-          <p className="text-slate-500 mt-1">Manage your tasks and stay organized</p>
+          <p className="text-muted-foreground mt-1">Manage your tasks and stay organized</p>
         </div>
 
-        <Card className="border-slate-200">
+        <Card className="border-border/50">
           <CardHeader>
-            <CardTitle className="font-display text-xl text-slate-900">Add New Todo</CardTitle>
+            <CardTitle className="text-xl font-bold">Add New Todo</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col md:flex-row gap-4">
@@ -179,7 +179,7 @@ export default function TodosPage() {
               <Button
                 onClick={handleAddTodo}
                 disabled={createTodo.isPending}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="gradient-primary border-0"
                 data-testid="button-add-todo"
               >
                 <Plus className="mr-2 w-4 h-4" />
@@ -190,10 +190,12 @@ export default function TodosPage() {
         </Card>
 
         <div className="space-y-6">
-          <Card className="border-slate-200">
+          <Card className="border-border/50">
             <CardHeader className="flex flex-row items-center gap-2">
-              <Circle className="w-5 h-5 text-blue-600" />
-              <CardTitle className="font-display text-xl text-slate-900">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center">
+                <Circle className="w-3 h-3 text-white" />
+              </div>
+              <CardTitle className="text-xl font-bold">
                 Active ({activeTodos.length})
               </CardTitle>
             </CardHeader>
@@ -219,10 +221,12 @@ export default function TodosPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-slate-200">
+          <Card className="border-border/50">
             <CardHeader className="flex flex-row items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
-              <CardTitle className="font-display text-xl text-slate-900">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                <CheckCircle2 className="w-3 h-3 text-white" />
+              </div>
+              <CardTitle className="text-xl font-bold">
                 Completed ({completedTodos.length})
               </CardTitle>
             </CardHeader>
@@ -230,7 +234,7 @@ export default function TodosPage() {
               {isLoading ? (
                 <div className="space-y-3">
                   {[1, 2].map((i) => (
-                    <Skeleton key={i} className="h-16 w-full" />
+                    <Skeleton key={i} className="h-16 w-full rounded-xl" />
                   ))}
                 </div>
               ) : completedTodos.length > 0 ? (
@@ -240,7 +244,7 @@ export default function TodosPage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8 text-slate-500">
+                <div className="text-center py-8 text-muted-foreground">
                   <CheckCircle2 className="w-12 h-12 mx-auto mb-4 opacity-20" />
                   <p>No completed todos yet.</p>
                 </div>

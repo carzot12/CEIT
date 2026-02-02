@@ -194,45 +194,41 @@ export default function TimeTrackingPage() {
       title: "This Week",
       value: formatHours(stats.weekHours),
       icon: Calendar,
-      color: "text-blue-600",
-      bg: "bg-blue-100",
+      gradient: "from-blue-500 to-cyan-500",
     },
     {
       title: "This Month",
       value: formatHours(stats.monthHours),
       icon: Clock,
-      color: "text-green-600",
-      bg: "bg-green-100",
+      gradient: "from-emerald-500 to-teal-500",
     },
     {
       title: "Overtime",
       value: formatHours(stats.overtime),
       icon: TrendingUp,
-      color: "text-orange-600",
-      bg: "bg-orange-100",
+      gradient: "from-orange-500 to-pink-500",
     },
     {
       title: "Avg Daily",
       value: formatHours(stats.avgDailyHours),
       icon: Timer,
-      color: "text-purple-600",
-      bg: "bg-purple-100",
+      gradient: "from-violet-500 to-purple-500",
     },
   ];
 
   return (
     <Layout>
-      <div className="space-y-8">
+      <div className="space-y-8 max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-display font-bold text-slate-900" data-testid="text-page-title">
-              Time Tracking
+            <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
+              Time <span className="text-gradient">Tracking</span>
             </h1>
-            <p className="text-slate-500 mt-1">Track your working hours and breaks</p>
+            <p className="text-muted-foreground mt-1">Track your working hours and breaks</p>
           </div>
           <Button
             onClick={() => handleOpenForm()}
-            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20"
+            className="gradient-primary border-0 shadow-lg shadow-primary/20"
             data-testid="button-add-entry"
           >
             <Plus className="mr-2 w-4 h-4" />
@@ -240,33 +236,29 @@ export default function TimeTrackingPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {statCards.map((stat) => (
-            <Card key={stat.title} className="border-slate-200 shadow-sm" data-testid={`card-stat-${stat.title.toLowerCase().replace(/\s/g, "-")}`}>
-              <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-                <CardTitle className="text-sm font-medium text-slate-500 uppercase tracking-wide">
-                  {stat.title}
-                </CardTitle>
-                <div className={`p-2 rounded-lg ${stat.bg}`}>
-                  <stat.icon className={`w-4 h-4 ${stat.color}`} />
+            <Card key={stat.title} className="border-border/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300" data-testid={`card-stat-${stat.title.toLowerCase().replace(/\s/g, "-")}`}>
+              <CardContent className="p-5">
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center mb-4`}>
+                  <stat.icon className="w-5 h-5 text-white" />
                 </div>
-              </CardHeader>
-              <CardContent>
                 {isLoading ? (
                   <Skeleton className="h-8 w-20" />
                 ) : (
-                  <div className="text-2xl font-bold font-display text-slate-900" data-testid={`text-stat-${stat.title.toLowerCase().replace(/\s/g, "-")}`}>
+                  <div className="text-2xl font-extrabold" data-testid={`text-stat-${stat.title.toLowerCase().replace(/\s/g, "-")}`}>
                     {stat.value}
                   </div>
                 )}
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1">{stat.title}</p>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        <Card className="border-slate-200">
+        <Card className="border-border/50">
           <CardHeader>
-            <CardTitle className="font-display text-xl text-slate-900">Time Entries</CardTitle>
+            <CardTitle className="text-xl font-bold">Time Entries</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? (
