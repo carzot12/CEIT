@@ -64,8 +64,8 @@ export default function Landing() {
                 <div className="absolute top-6 left-6 w-12 h-12 bg-primary opacity-80" />
                 
                 <div className="relative z-10">
-                  <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-3">
-                    Internship Logbook
+                  <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-1">
+                    Internship Tool
                   </p>
                   
                   <h1 className="font-display font-bold mb-4 leading-none">
