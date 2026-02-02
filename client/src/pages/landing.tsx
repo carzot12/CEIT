@@ -190,7 +190,7 @@ export default function Landing() {
               2026 Created for Master Project – Civil Engineering
             </p>
             <div className="flex items-center gap-6 ml-auto">
-              <img src="/images/tuw-logo.png" alt="TU Wien" className="h-10 w-auto object-contain" />
+              <img src="/images/tug-logo.png" alt="TU Graz" className="h-10 w-auto object-contain" />
               <img src="/images/hcc-logo.png" alt="HCC Institute" className="h-10 w-auto object-contain" />
             </div>
           </div>
