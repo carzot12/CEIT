@@ -9,7 +9,7 @@ import path from "path";
 import fs from "fs";
 
 // Setup multer for logo uploads
-const uploadDir = path.join(process.cwd(), "client/public/uploads");
+const uploadDir = path.join(process.cwd(), "uploads");
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
