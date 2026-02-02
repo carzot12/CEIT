@@ -61,13 +61,11 @@ export default function Landing() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="absolute top-6 left-6 w-12 h-12 bg-primary opacity-80" />
+                <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-6 absolute top-6 left-6">
+                  Internship Tool
+                </p>
                 
-                <div className="relative z-10">
-                  <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-1">
-                    Internship Tool
-                  </p>
-                  
+                <div className="relative z-10 mt-12">
                   <h1 className="font-display font-bold mb-4 leading-none">
                     <span className="text-4xl md:text-5xl block">Document Your</span>
                     <span className="text-gradient block text-6xl md:text-[6.5rem] tracking-[0.12em]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>JOURNEY</span>
