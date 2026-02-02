@@ -167,17 +167,17 @@
   .text-bar-large {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
   }
   .text-bar-large span {
     display: block;
-    padding: 10px 24px;
+    padding: 18px 40px;
     background: hsl(25 95% 55% / 0.7);
     color: white;
-    font-size: 1rem;
+    font-size: 1.25rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     transform: skewX(-12deg);
     white-space: nowrap;
   }
