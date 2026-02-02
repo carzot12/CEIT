@@ -103,18 +103,30 @@ export default function Landing() {
               className="lg:col-span-5 border-l border-border flex items-end justify-end p-8"
             >
               <div className="text-bar-large">
-                <div className="bar-item">
+                <motion.div 
+                  className="bar-item cursor-pointer"
+                  whileHover={{ x: 15, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                >
                   <Clock className="w-6 h-6" />
                   <span>Time Tracking</span>
-                </div>
-                <div className="bar-item">
+                </motion.div>
+                <motion.div 
+                  className="bar-item cursor-pointer"
+                  whileHover={{ x: 15, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                >
                   <ListTodo className="w-6 h-6" />
                   <span>Task Lists</span>
-                </div>
-                <div className="bar-item">
+                </motion.div>
+                <motion.div 
+                  className="bar-item cursor-pointer"
+                  whileHover={{ x: 15, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                >
                   <BookOpen className="w-6 h-6" />
                   <span>Daily Logbook</span>
-                </div>
+                </motion.div>
               </div>
             </motion.div>
           </div>
@@ -148,13 +160,26 @@ export default function Landing() {
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ 
+                  scale: 1.05, 
+                  y: -8,
+                  boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
+                }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="flex items-start gap-4 p-6 border border-gray-300 rounded-md shadow-md bg-card"
+                transition={{ 
+                  delay: idx * 0.1,
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 20
+                }}
+                className="flex items-start gap-4 p-6 border border-gray-300 rounded-md shadow-md bg-card cursor-pointer"
               >
-                <div className="w-12 h-12 bg-primary text-primary-foreground font-display font-bold text-lg flex items-center justify-center flex-shrink-0">
+                <motion.div 
+                  className="w-12 h-12 bg-primary text-primary-foreground font-display font-bold text-lg flex items-center justify-center flex-shrink-0"
+                  whileHover={{ rotate: 5 }}
+                >
                   {item.step}
-                </div>
+                </motion.div>
                 <div>
                   <h3 className="font-display font-bold text-lg">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.description}</p>
