@@ -64,7 +64,7 @@ export default function Landing() {
                 transition={{ duration: 0.6 }}
               >
                 <div className="relative z-10">
-                  <h1 className="font-display font-bold mb-4 leading-none">
+                  <h1 className="font-display font-bold mb-4 leading-none pencil-lines">
                     <span className="text-4xl md:text-5xl block">Document Your</span>
                     <span className="text-gradient block text-6xl md:text-[6.5rem] tracking-[0.12em]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>JOURNEY</span>
                   </h1>
