@@ -135,20 +135,23 @@
     position: relative;
     overflow: hidden;
   }
-  .diagonal-bars::before {
+  .diagonal-bars::after {
     content: '';
     position: absolute;
-    bottom: 10px;
-    right: 10px;
-    width: 60px;
-    height: 80px;
-    background: repeating-linear-gradient(
-      -70deg,
-      hsl(25 95% 55% / 0.7),
-      hsl(25 95% 55% / 0.7) 12px,
-      transparent 12px,
-      transparent 20px
-    );
+    bottom: 8px;
+    right: 8px;
+    width: 55px;
+    height: 55px;
+    background: 
+      linear-gradient(-70deg, 
+        transparent 0%, transparent 10%,
+        hsl(25 95% 55% / 0.5) 10%, hsl(25 95% 55% / 0.5) 25%,
+        transparent 25%, transparent 35%,
+        hsl(25 95% 55% / 0.65) 35%, hsl(25 95% 55% / 0.65) 50%,
+        transparent 50%, transparent 60%,
+        hsl(25 95% 55% / 0.8) 60%, hsl(25 95% 55% / 0.8) 75%,
+        transparent 75%
+      );
   }
 }
 
