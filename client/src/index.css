@@ -114,6 +114,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-stroke: 1px hsl(0 0% 25%);
   }
   .geometric-accent {
     position: relative;
