@@ -135,22 +135,34 @@
     position: relative;
     overflow: hidden;
   }
-  .diagonal-bars::after {
-    content: '';
+  .text-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     position: absolute;
-    bottom: 8px;
-    right: 8px;
-    width: 28px;
-    height: 65px;
-    background: 
-      linear-gradient(to bottom, 
-        hsl(25 95% 55% / 0.5) 0%, hsl(25 95% 55% / 0.5) 28%,
-        transparent 28%, transparent 36%,
-        hsl(25 95% 55% / 0.65) 36%, hsl(25 95% 55% / 0.65) 64%,
-        transparent 64%, transparent 72%,
-        hsl(25 95% 55% / 0.8) 72%, hsl(25 95% 55% / 0.8) 100%
-      );
+    bottom: 10px;
+    right: 10px;
+  }
+  .text-bar span {
+    display: block;
+    padding: 4px 12px;
+    background: hsl(25 95% 55% / 0.7);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     transform: skewX(-12deg);
+    white-space: nowrap;
+  }
+  .text-bar span:nth-child(1) {
+    background: hsl(25 95% 55% / 0.5);
+  }
+  .text-bar span:nth-child(2) {
+    background: hsl(25 95% 55% / 0.65);
+  }
+  .text-bar span:nth-child(3) {
+    background: hsl(25 95% 55% / 0.8);
   }
 }
 

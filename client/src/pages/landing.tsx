@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock, BookOpen, ListTodo, Building2 } from "lucide-react";
+import { ArrowRight, Clock, BookOpen, Building2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -105,18 +105,20 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80 diagonal-bars"
+                className="border-b border-l border-border p-5 bg-card/80 diagonal-bars"
               >
-                <Clock className="w-7 h-7 text-primary mb-2" />
-                <h3 className="font-display font-bold">Time Tracking</h3>
-                <p className="text-xs text-muted-foreground mt-1">Log daily hours</p>
+                <div className="text-bar">
+                  <span>Time Tracking</span>
+                  <span>Task Lists</span>
+                  <span>Daily Logbook</span>
+                </div>
               </motion.div>
 
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="border-b border-l border-border p-5 bg-card/80 flex items-center justify-center diagonal-bars"
+                className="border-b border-l border-border p-5 bg-card/80 flex items-center justify-center"
               >
                 <div className="text-center">
                   <p className="font-display font-bold text-xl">And Much</p>
@@ -128,22 +130,22 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end diagonal-bars"
+                className="border-b border-l border-border p-5 flex flex-col justify-end"
               >
-                <ListTodo className="w-7 h-7 text-primary mb-2" />
-                <h3 className="font-display font-bold">Task Lists</h3>
-                <p className="text-xs text-muted-foreground mt-1">Stay organized</p>
+                <Clock className="w-7 h-7 text-primary mb-2" />
+                <h3 className="font-display font-bold">Log Hours</h3>
+                <p className="text-xs text-muted-foreground mt-1">Track your time</p>
               </motion.div>
 
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80 diagonal-bars"
+                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80"
               >
                 <BookOpen className="w-7 h-7 text-primary mb-2" />
-                <h3 className="font-display font-bold">Daily Logbook</h3>
-                <p className="text-xs text-muted-foreground mt-1">Document learning</p>
+                <h3 className="font-display font-bold">Learn Daily</h3>
+                <p className="text-xs text-muted-foreground mt-1">Document progress</p>
               </motion.div>
             </div>
           </div>
