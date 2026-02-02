@@ -98,9 +98,9 @@
     background-position: center;
   }
   .construction-bg {
-    background-image: linear-gradient(rgba(235, 235, 235, 0.35), rgba(235, 235, 235, 0.35)), url('/images/construction-bg.png');
+    background-image: linear-gradient(rgba(235, 235, 235, 0.4), rgba(235, 235, 235, 0.4)), url('/images/construction-bg.png');
     background-repeat: no-repeat;
-    background-size: 80% auto;
+    background-size: 65% auto;
     background-position: right top;
   }
   .gradient-primary {

@@ -77,8 +77,9 @@ export default function Landing() {
                     Internship Logbook
                   </p>
                   
-                  <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 leading-tight">
-                    Document Your <span className="text-gradient">Journey</span>
+                  <h1 className="font-display font-bold mb-4 leading-none">
+                    <span className="text-4xl md:text-5xl block">Document Your</span>
+                    <span className="text-gradient block text-4xl md:text-5xl tracking-[0.3em] md:tracking-[0.4em]">Journey</span>
                   </h1>
                   
                   <p className="text-base text-muted-foreground mb-6 max-w-md leading-relaxed">
@@ -127,8 +128,8 @@ export default function Landing() {
                 className="border-b border-l border-border p-5 bg-primary flex items-center justify-center"
               >
                 <div className="text-center">
-                  <p className="text-xs uppercase tracking-widest text-primary-foreground/70">Civil</p>
-                  <p className="font-display font-bold text-xl text-primary-foreground">Engineering</p>
+                  <p className="font-display font-bold text-xl text-primary-foreground">And Much</p>
+                  <p className="font-display font-bold text-xl text-primary-foreground">More...</p>
                 </div>
               </motion.div>
 
