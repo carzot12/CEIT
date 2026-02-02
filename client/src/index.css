@@ -181,7 +181,7 @@
     text-transform: uppercase;
     letter-spacing: 0.1em;
     white-space: nowrap;
-    clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
   }
   .text-bar-large .bar-item:nth-child(1) {
     background: linear-gradient(to right, hsl(25 95% 55% / 0.6) 0%, hsl(35 95% 60% / 0.4) 60%, transparent 100%);
