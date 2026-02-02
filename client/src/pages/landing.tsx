@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Building2 } from "lucide-react";
+import { ArrowRight, Building2, Clock, ListTodo, BookOpen } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -107,9 +107,18 @@ export default function Landing() {
               className="lg:col-span-5 border-l border-border flex items-end justify-end p-8"
             >
               <div className="text-bar-large">
-                <span>Time Tracking</span>
-                <span>Task Lists</span>
-                <span>Daily Logbook</span>
+                <div className="bar-item">
+                  <Clock className="w-6 h-6" />
+                  <span>Time Tracking</span>
+                </div>
+                <div className="bar-item">
+                  <ListTodo className="w-6 h-6" />
+                  <span>Task Lists</span>
+                </div>
+                <div className="bar-item">
+                  <BookOpen className="w-6 h-6" />
+                  <span>Daily Logbook</span>
+                </div>
               </div>
             </motion.div>
           </div>
