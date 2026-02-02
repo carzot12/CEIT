@@ -13,7 +13,7 @@ export default function Landing() {
   });
 
   return (
-    <div className="min-h-screen bg-background blueprint-grid">
+    <div className="min-h-screen bg-background construction-bg">
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -65,7 +65,7 @@ export default function Landing() {
           {/* Main Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-4rem)]">
             {/* Left Column */}
-            <div className="lg:col-span-7 p-8 lg:p-16 flex flex-col justify-center border-r border-border relative blueprint-sketch">
+            <div className="lg:col-span-7 p-8 lg:p-16 flex flex-col justify-center border-r border-border relative">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
