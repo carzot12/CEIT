@@ -186,9 +186,13 @@ export default function Landing() {
       <footer className="py-6 border-t border-border bg-background/80">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                        <p className="text-muted-foreground text-sm">
-              © {new Date().getFullYear()} Built for civil engineering students
+            <p className="text-muted-foreground text-sm">
+              2026 Created for Master Project – Civil Engineering
             </p>
+            <div className="flex items-center gap-6">
+              <img src="/images/tuw-logo.png" alt="TU Wien" className="h-10 w-auto object-contain" />
+              <img src="/images/hcc-logo.png" alt="HCC Institute" className="h-10 w-auto object-contain" />
+            </div>
           </div>
         </div>
       </footer>
