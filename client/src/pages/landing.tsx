@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock, BookOpen, Building2 } from "lucide-react";
+import { ArrowRight, Building2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -99,55 +99,19 @@ export default function Landing() {
               </motion.div>
             </div>
 
-            {/* Right Column - Feature Boxes */}
-            <div className="lg:col-span-5 grid grid-cols-2 grid-rows-2">
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="border-b border-l border-border p-5 bg-card/80 diagonal-bars"
-              >
-                <div className="text-bar">
-                  <span>Time Tracking</span>
-                  <span>Task Lists</span>
-                  <span>Daily Logbook</span>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="border-b border-l border-border p-5 bg-card/80 flex items-center justify-center"
-              >
-                <div className="text-center">
-                  <p className="font-display font-bold text-xl">And Much</p>
-                  <p className="font-display font-bold text-xl">More...</p>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end"
-              >
-                <Clock className="w-7 h-7 text-primary mb-2" />
-                <h3 className="font-display font-bold">Log Hours</h3>
-                <p className="text-xs text-muted-foreground mt-1">Track your time</p>
-              </motion.div>
-
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="border-b border-l border-border p-5 flex flex-col justify-end bg-card/80"
-              >
-                <BookOpen className="w-7 h-7 text-primary mb-2" />
-                <h3 className="font-display font-bold">Learn Daily</h3>
-                <p className="text-xs text-muted-foreground mt-1">Document progress</p>
-              </motion.div>
-            </div>
+            {/* Right Column - Feature Bars */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="lg:col-span-5 border-l border-border flex items-end justify-end p-8"
+            >
+              <div className="text-bar-large">
+                <span>Time Tracking</span>
+                <span>Task Lists</span>
+                <span>Daily Logbook</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
