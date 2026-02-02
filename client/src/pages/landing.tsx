@@ -154,7 +154,7 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="flex items-start gap-4 p-4"
+                className="flex items-start gap-4 p-6 border border-gray-300 rounded-md shadow-md bg-card"
               >
                 <div className="w-12 h-12 bg-primary text-primary-foreground font-display font-bold text-lg flex items-center justify-center flex-shrink-0">
                   {item.step}
