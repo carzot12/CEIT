@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock, BookOpen, ListTodo, Ruler, Building2 } from "lucide-react";
+import { ArrowRight, Clock, BookOpen, ListTodo, Building2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -19,17 +19,8 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex justify-between items-center h-14">
             <div className="flex items-center gap-3">
-              {companySettings?.logoUrl ? (
+              {companySettings?.logoUrl && (
                 <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-auto object-contain" />
-              ) : (
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-primary flex items-center justify-center">
-                    <Ruler className="w-4 h-4 text-primary-foreground" />
-                  </div>
-                  <span className="font-display font-bold text-lg tracking-tight">
-                    PRAKTIKUM
-                  </span>
-                </div>
               )}
             </div>
             <div className="flex items-center gap-3">
@@ -209,9 +200,9 @@ export default function Landing() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 bg-primary flex items-center justify-center">
-                <Ruler className="w-3 h-3 text-primary-foreground" />
+                <Building2 className="w-3 h-3 text-primary-foreground" />
               </div>
-              <span className="font-display font-bold">PRAKTIKUM LOGBUCH</span>
+              <span className="font-display font-bold">LOGBUCH</span>
             </div>
             <p className="text-muted-foreground text-sm">
               © {new Date().getFullYear()} Built for civil engineering students
