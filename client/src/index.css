@@ -15,9 +15,9 @@
   --popover: 0 0% 100%;
   --popover-foreground: 0 0% 10%;
 
-  /* Lime Yellow Primary */
-  --primary: 65 90% 55%;
-  --primary-foreground: 0 0% 10%;
+  /* Orange Primary */
+  --primary: 25 95% 55%;
+  --primary-foreground: 0 0% 100%;
 
   /* Dark accent */
   --secondary: 0 0% 15%;
@@ -26,15 +26,15 @@
   --muted: 0 0% 88%;
   --muted-foreground: 0 0% 45%;
 
-  --accent: 65 90% 90%;
-  --accent-foreground: 65 90% 30%;
+  --accent: 25 90% 92%;
+  --accent-foreground: 25 90% 35%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
   --border: 0 0% 85%;
   --input: 0 0% 85%;
-  --ring: 65 90% 55%;
+  --ring: 25 95% 55%;
 
   --radius: 0.25rem;
 
@@ -52,8 +52,8 @@
   --popover: 0 0% 12%;
   --popover-foreground: 0 0% 95%;
 
-  --primary: 65 90% 55%;
-  --primary-foreground: 0 0% 10%;
+  --primary: 25 95% 55%;
+  --primary-foreground: 0 0% 100%;
 
   --secondary: 0 0% 85%;
   --secondary-foreground: 0 0% 10%;
@@ -61,15 +61,15 @@
   --muted: 0 0% 15%;
   --muted-foreground: 0 0% 60%;
 
-  --accent: 65 50% 20%;
-  --accent-foreground: 65 90% 70%;
+  --accent: 25 50% 25%;
+  --accent-foreground: 25 90% 70%;
 
   --destructive: 0 62% 50%;
   --destructive-foreground: 0 0% 100%;
 
   --border: 0 0% 20%;
   --input: 0 0% 20%;
-  --ring: 65 90% 55%;
+  --ring: 25 95% 55%;
 }
 
 @layer base {
@@ -104,7 +104,7 @@
     background-position: right top;
   }
   .gradient-primary {
-    background: linear-gradient(135deg, hsl(65 90% 55%) 0%, hsl(55 90% 50%) 100%);
+    background: linear-gradient(135deg, hsl(25 95% 55%) 0%, hsl(35 90% 50%) 100%);
   }
   .gradient-dark {
     background: linear-gradient(135deg, hsl(0 0% 15%) 0%, hsl(0 0% 25%) 100%);
@@ -123,7 +123,7 @@
     position: absolute;
     width: 100px;
     height: 100px;
-    background: linear-gradient(135deg, hsl(65 90% 55% / 0.6) 0%, hsl(55 90% 50% / 0.3) 100%);
+    background: linear-gradient(135deg, hsl(25 95% 55% / 0.6) 0%, hsl(35 90% 50% / 0.3) 100%);
     border-radius: 0;
     transform: rotate(15deg);
     z-index: -1;
