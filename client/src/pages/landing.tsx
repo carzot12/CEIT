@@ -79,7 +79,7 @@ export default function Landing() {
                   
                   <h1 className="font-display font-bold mb-4 leading-none">
                     <span className="text-4xl md:text-5xl block">Document Your</span>
-                    <span className="text-gradient block text-4xl md:text-5xl tracking-[0.3em] md:tracking-[0.4em]">Journey</span>
+                    <span className="text-gradient block text-5xl md:text-7xl font-black tracking-[0.2em] md:tracking-[0.25em]">Journey</span>
                   </h1>
                   
                   <p className="text-base text-muted-foreground mb-6 max-w-md leading-relaxed">
