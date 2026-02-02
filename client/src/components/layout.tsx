@@ -3,11 +3,9 @@ import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { 
   Building2, 
-  Briefcase, 
   LayoutDashboard, 
   LogOut, 
   Menu,
-  HardHat,
   Settings,
   Clock,
   ListTodo,
@@ -28,8 +26,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Internships", href: "/internships", icon: Briefcase },
-    { name: "My Applications", href: "/applications", icon: HardHat },
     { name: "Time Tracking", href: "/time-tracking", icon: Clock },
     { name: "Daily Logbook", href: "/daily-log", icon: BookOpen },
     { name: "Todos", href: "/todos", icon: ListTodo },

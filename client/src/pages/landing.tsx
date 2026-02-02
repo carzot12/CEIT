@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, HardHat, FileText, Search, Building2, Ruler, CheckCircle2 } from "lucide-react";
+import { ArrowRight, HardHat, Clock, BookOpen, ListTodo, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -26,7 +26,7 @@ export default function Landing() {
                 <div className="flex items-center gap-2">
                   <HardHat className="w-8 h-8 text-amber-500" />
                   <span className="font-display font-bold text-lg text-white tracking-wide">
-                    INTERNSHIP PORTAL
+                    PRAKTIKUM LOGBUCH
                   </span>
                 </div>
               )}
@@ -80,27 +80,26 @@ export default function Landing() {
             >
               <div className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-400 text-sm font-medium mb-6">
                 <HardHat className="w-4 h-4" />
-                Civil Engineering Internships
+                Internship Logbook
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6 leading-tight">
-                Build Your Future in{" "}
+                Document Your{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
-                  Civil Engineering
+                  Internship Journey
                 </span>
               </h1>
               
               <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-lg">
-                Connect with top construction companies and infrastructure firms. 
-                Track your applications, manage your internship journey, and launch 
-                your engineering career.
+                Track your work hours, manage daily tasks, and document your learning experiences 
+                throughout your civil engineering internship. Everything in one place.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
                 {user ? (
-                  <Link href="/internships">
-                    <Button size="lg" className="h-12 px-6" data-testid="button-browse-internships">
-                      Browse Internships
+                  <Link href="/dashboard">
+                    <Button size="lg" className="h-12 px-6" data-testid="button-go-dashboard">
+                      Go to Dashboard
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </Link>
@@ -119,24 +118,24 @@ export default function Landing() {
                 </a>
               </div>
 
-              {/* Stats */}
+              {/* Key Features Preview */}
               <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-slate-700">
-                <div>
-                  <p className="text-3xl font-bold text-white">500+</p>
-                  <p className="text-sm text-slate-400">Open Positions</p>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-blue-400" />
+                  <p className="text-sm text-slate-300">Time Tracking</p>
                 </div>
-                <div>
-                  <p className="text-3xl font-bold text-white">150+</p>
-                  <p className="text-sm text-slate-400">Partner Companies</p>
+                <div className="flex items-center gap-2">
+                  <ListTodo className="w-5 h-5 text-orange-400" />
+                  <p className="text-sm text-slate-300">Task Lists</p>
                 </div>
-                <div>
-                  <p className="text-3xl font-bold text-white">95%</p>
-                  <p className="text-sm text-slate-400">Placement Rate</p>
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-green-400" />
+                  <p className="text-sm text-slate-300">Daily Logbook</p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Side - Floating Cards */}
+            {/* Right Side - Feature Cards */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -148,14 +147,14 @@ export default function Landing() {
                   <CardContent className="p-0">
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                        <Building2 className="w-6 h-6 text-blue-400" />
+                        <Clock className="w-6 h-6 text-blue-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-white">Structural Engineering Intern</h3>
-                        <p className="text-slate-400 text-sm">AECOM - Berlin</p>
+                        <h3 className="font-semibold text-white">Time Entry</h3>
+                        <p className="text-slate-400 text-sm">Today, 8:00 - 17:00</p>
                         <div className="flex gap-2 mt-2">
-                          <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Full-time</span>
-                          <span className="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">6 months</span>
+                          <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">8h worked</span>
+                          <span className="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">1h break</span>
                         </div>
                       </div>
                     </div>
@@ -165,15 +164,14 @@ export default function Landing() {
                 <Card className="bg-slate-800/80 backdrop-blur border-slate-700 p-6 mt-4 transform -rotate-2 hover:rotate-0 transition-transform duration-300">
                   <CardContent className="p-0">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-lg bg-amber-500/20 flex items-center justify-center">
-                        <Ruler className="w-6 h-6 text-amber-400" />
+                      <div className="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                        <BookOpen className="w-6 h-6 text-green-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-white">Geotechnical Intern</h3>
-                        <p className="text-slate-400 text-sm">WSP - Munich</p>
+                        <h3 className="font-semibold text-white">Daily Log</h3>
+                        <p className="text-slate-400 text-sm">Learned AutoCAD basics</p>
                         <div className="flex gap-2 mt-2">
-                          <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Part-time</span>
-                          <span className="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">3 months</span>
+                          <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Construction</span>
                         </div>
                       </div>
                     </div>
@@ -195,32 +193,32 @@ export default function Landing() {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-              Everything You Need for Your Internship Journey
+              Everything You Need During Your Internship
             </h2>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              Our platform helps civil engineering students find, apply, and manage their internships efficiently.
+              Keep track of your work, document your learning, and stay organized throughout your internship.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: Search,
-                title: "Find Opportunities",
-                description: "Browse curated internship listings from verified engineering firms, construction companies, and government agencies.",
+                icon: Clock,
+                title: "Time Tracking",
+                description: "Log your daily work hours with start/end times, breaks, and automatic overtime calculation based on an 8-hour workday.",
                 color: "blue"
               },
               {
-                icon: FileText,
-                title: "Track Applications",
-                description: "Manage all your applications in one place with our intuitive Kanban board. Never miss a deadline or follow-up.",
-                color: "green"
+                icon: ListTodo,
+                title: "Task Management",
+                description: "Create and manage your daily tasks with priority levels and due dates. Stay on top of your responsibilities.",
+                color: "orange"
               },
               {
-                icon: HardHat,
-                title: "Industry Focus",
-                description: "Designed specifically for civil engineering disciplines: Structural, Geotechnical, Transportation, and Water Resources.",
-                color: "amber"
+                icon: BookOpen,
+                title: "Daily Logbook",
+                description: "Document what you learned, challenges you faced, and problems you solved. Build a comprehensive record of your growth.",
+                color: "green"
               }
             ].map((feature, idx) => (
               <motion.div
@@ -232,8 +230,14 @@ export default function Landing() {
               >
                 <Card className="bg-slate-800/50 border-slate-700 h-full hover:border-slate-600 transition-colors">
                   <CardContent className="p-6">
-                    <div className={`w-12 h-12 rounded-lg bg-${feature.color}-500/20 flex items-center justify-center mb-4`}>
-                      <feature.icon className={`w-6 h-6 text-${feature.color}-400`} />
+                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${
+                      feature.color === 'blue' ? 'bg-blue-500/20' :
+                      feature.color === 'orange' ? 'bg-orange-500/20' : 'bg-green-500/20'
+                    }`}>
+                      <feature.icon className={`w-6 h-6 ${
+                        feature.color === 'blue' ? 'text-blue-400' :
+                        feature.color === 'orange' ? 'text-orange-400' : 'text-green-400'
+                      }`} />
                     </div>
                     <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
                     <p className="text-slate-400 leading-relaxed">{feature.description}</p>
@@ -258,7 +262,7 @@ export default function Landing() {
               How It Works
             </h2>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              Get started in three simple steps
+              Start documenting your internship in three simple steps
             </p>
           </motion.div>
 
@@ -267,17 +271,17 @@ export default function Landing() {
               {
                 step: "01",
                 title: "Create Your Profile",
-                description: "Sign up and complete your profile with your university, study program, and internship requirements."
+                description: "Sign up and enter your internship details: company, construction site, supervisor, and duration."
               },
               {
                 step: "02",
-                title: "Browse & Apply",
-                description: "Explore internship opportunities and submit applications directly through our platform."
+                title: "Log Your Work",
+                description: "Track your daily hours, complete tasks, and document what you learn each day."
               },
               {
                 step: "03",
-                title: "Track Progress",
-                description: "Monitor your applications, receive updates, and manage your internship journey all in one place."
+                title: "Review Your Progress",
+                description: "View summaries of your work hours, completed tasks, and learning journey."
               }
             ].map((item, idx) => (
               <motion.div
@@ -306,15 +310,15 @@ export default function Landing() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
-              Ready to Start Your Engineering Career?
+              Ready to Start Documenting Your Internship?
             </h2>
             <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
-              Join hundreds of civil engineering students who found their dream internships through our platform.
+              Create your free account and start tracking your work hours, tasks, and learning experiences today.
             </p>
             {user ? (
-              <Link href="/internships">
-                <Button size="lg" variant="secondary" className="h-12 px-8" data-testid="button-cta-browse">
-                  Browse Internships
+              <Link href="/dashboard">
+                <Button size="lg" variant="secondary" className="h-12 px-8" data-testid="button-cta-dashboard">
+                  Go to Dashboard
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
@@ -336,10 +340,10 @@ export default function Landing() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
               <HardHat className="w-6 h-6 text-amber-500" />
-              <span className="font-display font-bold text-white">INTERNSHIP PORTAL</span>
+              <span className="font-display font-bold text-white">PRAKTIKUM LOGBUCH</span>
             </div>
             <p className="text-slate-500 text-sm">
-              © {new Date().getFullYear()} Internship Portal. Built for civil engineering students.
+              © {new Date().getFullYear()} Praktikum Logbuch. Built for civil engineering students.
             </p>
           </div>
         </div>

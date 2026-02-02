@@ -9,9 +9,6 @@ import { Loader2 } from "lucide-react";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
-import InternshipsPage from "@/pages/internships";
-import InternshipDetailPage from "@/pages/internship-detail";
-import ApplicationsPage from "@/pages/applications";
 import SettingsPage from "@/pages/settings";
 import OnboardingPage from "@/pages/onboarding";
 import TimeTrackingPage from "@/pages/time-tracking";
@@ -63,15 +60,6 @@ function Router() {
       {/* Protected Routes */}
       <Route path="/dashboard">
         <ProtectedRoute component={Dashboard} />
-      </Route>
-      <Route path="/internships">
-        <ProtectedRoute component={InternshipsPage} />
-      </Route>
-      <Route path="/internships/:id">
-        <ProtectedRoute component={InternshipDetailPage} />
-      </Route>
-      <Route path="/applications">
-        <ProtectedRoute component={ApplicationsPage} />
       </Route>
       <Route path="/settings">
         <ProtectedRoute component={SettingsPage} />
