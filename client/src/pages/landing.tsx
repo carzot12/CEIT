@@ -1,16 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Building2, Clock, ListTodo, BookOpen } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
-import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import type { CompanySettings } from "@shared/schema";
 import { Link } from "wouter";
 
 export default function Landing() {
   const { user } = useAuth();
-  const { data: companySettings } = useQuery<CompanySettings | null>({
-    queryKey: ["/api/company-settings"],
-  });
 
   return (
     <div className="min-h-screen bg-background construction-bg">
@@ -21,9 +16,6 @@ export default function Landing() {
             <div className="flex items-center gap-3">
               <div className="w-4 h-4 bg-primary" />
               <span className="text-sm font-medium uppercase tracking-widest">Internship Tool</span>
-              {companySettings?.logoUrl && (
-                <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-auto object-contain ml-2" />
-              )}
             </div>
             <div className="flex items-center gap-3">
               {user ? (
