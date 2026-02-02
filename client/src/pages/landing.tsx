@@ -18,19 +18,19 @@ export default function Landing() {
       icon: Clock,
       title: "Time Tracking",
       description: "Log work hours with automatic overtime calculation",
-      color: "from-blue-500 to-cyan-500"
+      color: "from-orange-500 to-amber-500"
     },
     {
       icon: ListTodo,
       title: "Task Management",
       description: "Organize daily tasks with priorities and due dates",
-      color: "from-orange-500 to-pink-500"
+      color: "from-rose-500 to-red-500"
     },
     {
       icon: BookOpen,
       title: "Daily Logbook",
       description: "Document learning experiences and challenges",
-      color: "from-violet-500 to-purple-500"
+      color: "from-amber-500 to-orange-600"
     }
   ];
 
@@ -98,7 +98,7 @@ export default function Landing() {
                 Made for Civil Engineering Students
               </div>
               
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
                 Your Internship
                 <span className="text-gradient block">Journey, Documented</span>
               </h1>

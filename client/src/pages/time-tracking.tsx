@@ -194,25 +194,25 @@ export default function TimeTrackingPage() {
       title: "This Week",
       value: formatHours(stats.weekHours),
       icon: Calendar,
-      gradient: "from-blue-500 to-cyan-500",
+      gradient: "from-orange-500 to-amber-500",
     },
     {
       title: "This Month",
       value: formatHours(stats.monthHours),
       icon: Clock,
-      gradient: "from-emerald-500 to-teal-500",
+      gradient: "from-amber-500 to-orange-600",
     },
     {
       title: "Overtime",
       value: formatHours(stats.overtime),
       icon: TrendingUp,
-      gradient: "from-orange-500 to-pink-500",
+      gradient: "from-rose-500 to-red-500",
     },
     {
       title: "Avg Daily",
       value: formatHours(stats.avgDailyHours),
       icon: Timer,
-      gradient: "from-violet-500 to-purple-500",
+      gradient: "from-orange-600 to-rose-500",
     },
   ];
 

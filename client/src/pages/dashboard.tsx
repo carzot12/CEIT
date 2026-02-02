@@ -46,7 +46,7 @@ export default function Dashboard() {
       value: `${weeklyHours.toFixed(1)}h`,
       subtitle: weeklyOvertime > 0 ? `+${weeklyOvertime.toFixed(1)}h overtime` : "of 40h target",
       icon: Clock,
-      gradient: "from-blue-500 to-cyan-500",
+      gradient: "from-orange-500 to-amber-500",
       href: "/time-tracking"
     },
     {
@@ -54,7 +54,7 @@ export default function Dashboard() {
       value: activeTodos.length,
       subtitle: "pending completion",
       icon: ListTodo,
-      gradient: "from-orange-500 to-pink-500",
+      gradient: "from-rose-500 to-red-500",
       href: "/todos"
     },
     {
@@ -62,7 +62,7 @@ export default function Dashboard() {
       value: dailyLogs?.length || 0,
       subtitle: "total documented",
       icon: BookOpen,
-      gradient: "from-violet-500 to-purple-500",
+      gradient: "from-amber-500 to-orange-600",
       href: "/daily-log"
     },
     {
@@ -70,7 +70,7 @@ export default function Dashboard() {
       value: timeEntries?.length || 0,
       subtitle: "time entries",
       icon: CheckCircle,
-      gradient: "from-emerald-500 to-teal-500",
+      gradient: "from-orange-600 to-rose-500",
       href: "/time-tracking"
     }
   ];

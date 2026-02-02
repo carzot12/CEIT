@@ -192,7 +192,7 @@ export default function TodosPage() {
         <div className="space-y-6">
           <Card className="border-border/50">
             <CardHeader className="flex flex-row items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
                 <Circle className="w-3 h-3 text-white" />
               </div>
               <CardTitle className="text-xl font-bold">
@@ -223,7 +223,7 @@ export default function TodosPage() {
 
           <Card className="border-border/50">
             <CardHeader className="flex flex-row items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
                 <CheckCircle2 className="w-3 h-3 text-white" />
               </div>
               <CardTitle className="text-xl font-bold">
