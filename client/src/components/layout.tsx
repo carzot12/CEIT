@@ -9,7 +9,7 @@ import {
   Clock,
   ListTodo,
   BookOpen,
-  X
+  Ruler
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -33,36 +33,36 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   const NavContent = () => (
-    <div className="flex flex-col h-full">
-      <div className="p-6">
+    <div className="flex flex-col h-full bg-card">
+      <div className="p-6 border-b border-border">
         <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
           {companySettings?.logoUrl ? (
-            <img src={companySettings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded-xl" />
+            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain" />
           ) : (
-            <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-white" />
+            <div className="w-8 h-8 bg-primary flex items-center justify-center">
+              <Ruler className="w-4 h-4 text-primary-foreground" />
             </div>
           )}
           <div>
-            <h1 className="text-lg font-bold text-foreground">
-              {companySettings?.companyName || "Logbuch"}
+            <h1 className="font-display font-bold text-foreground">
+              {companySettings?.companyName || "PRAKTIKUM"}
             </h1>
-            <p className="text-xs text-muted-foreground">
-              {companySettings?.constructionSite || "Praktikum"}
+            <p className="text-xs text-muted-foreground uppercase tracking-wider">
+              {companySettings?.constructionSite || "Logbook"}
             </p>
           </div>
         </Link>
       </div>
 
-      <div className="flex-1 px-3 py-4 space-y-1">
+      <div className="flex-1 px-3 py-6 space-y-1">
         {navigation.map((item) => {
           const isActive = location === item.href;
           return (
             <Link key={item.name} href={item.href} data-testid={`nav-link-${item.href.replace('/', '')}`}>
               <div
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer ${
+                className={`flex items-center gap-3 px-4 py-3 transition-all duration-200 cursor-pointer ${
                   isActive 
-                    ? "gradient-primary text-white shadow-lg shadow-primary/25" 
+                    ? "bg-primary text-primary-foreground" 
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
@@ -75,11 +75,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       <div className="p-4 border-t border-border">
-        <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 mb-3">
+        <div className="flex items-center gap-3 p-3 bg-muted mb-3">
           {user?.profileImageUrl ? (
-            <img src={user.profileImageUrl} alt="Profile" className="w-10 h-10 rounded-full" />
+            <img src={user.profileImageUrl} alt="Profile" className="w-10 h-10" />
           ) : (
-            <div className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 bg-secondary flex items-center justify-center text-secondary-foreground font-bold">
               {user?.firstName?.[0] || "U"}
             </div>
           )}
@@ -102,26 +102,26 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background blueprint-grid">
       {/* Desktop Sidebar */}
-      <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col">
-        <div className="flex flex-col flex-1 border-r border-border bg-card">
+      <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
+        <div className="flex flex-col flex-1 border-r border-border">
           <NavContent />
         </div>
       </div>
 
       {/* Mobile Header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 glass flex items-center justify-between px-4 z-40 border-b border-border">
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-card/95 backdrop-blur-sm flex items-center justify-between px-4 z-40 border-b border-border">
         <div className="flex items-center gap-3">
           {companySettings?.logoUrl ? (
-            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain rounded-lg" />
+            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain" />
           ) : (
-            <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-              <BookOpen className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 bg-primary flex items-center justify-center">
+              <Ruler className="w-4 h-4 text-primary-foreground" />
             </div>
           )}
-          <span className="font-bold text-foreground">
-            {companySettings?.companyName || "Logbuch"}
+          <span className="font-display font-bold text-foreground">
+            {companySettings?.companyName || "PRAKTIKUM"}
           </span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -130,15 +130,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Menu className="w-5 h-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-72 border-r border-border">
+          <SheetContent side="left" className="p-0 w-64 border-r border-border">
             <NavContent />
           </SheetContent>
         </Sheet>
       </div>
 
       {/* Main Content */}
-      <div className="lg:pl-72">
-        <main className="min-h-screen p-4 lg:p-8 pt-20 lg:pt-8">
+      <div className="lg:pl-64">
+        <main className="min-h-screen p-6 lg:p-10 pt-20 lg:pt-10">
           {children}
         </main>
       </div>
