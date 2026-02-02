@@ -19,8 +19,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex justify-between items-center h-14">
             <div className="flex items-center gap-3">
+              <div className="w-4 h-4 bg-primary" />
+              <span className="text-sm font-medium uppercase tracking-widest">Internship Tool</span>
               {companySettings?.logoUrl && (
-                <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-auto object-contain" />
+                <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-auto object-contain ml-2" />
               )}
             </div>
             <div className="flex items-center gap-3">
@@ -56,9 +58,6 @@ export default function Landing() {
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[50vh]">
             {/* Left Column - Text */}
             <div className="lg:col-span-7 p-6 lg:p-12 flex flex-col justify-center border-r border-border relative">
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest absolute top-4 left-6">
-                Internship Tool
-              </p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
