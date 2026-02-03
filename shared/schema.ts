@@ -77,6 +77,7 @@ export type UpdateCompanySettingsRequest = Partial<InsertCompanySettings>;
 export const timeEntries = pgTable("time_entries", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull(),
+  projectId: integer("project_id"),
   date: timestamp("date").notNull(),
   startTime: text("start_time").notNull(), // HH:MM format
   endTime: text("end_time"), // HH:MM format
@@ -96,6 +97,7 @@ export type UpdateTimeEntryRequest = Partial<CreateTimeEntryRequest>;
 export const todos = pgTable("todos", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull(),
+  projectId: integer("project_id"),
   title: text("title").notNull(),
   completed: boolean("completed").default(false),
   dueDate: timestamp("due_date"),
@@ -114,6 +116,7 @@ export type UpdateTodoRequest = Partial<CreateTodoRequest>;
 export const dailyLogs = pgTable("daily_logs", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull(),
+  projectId: integer("project_id"),
   date: timestamp("date").notNull(),
   learned: text("learned"), // What was learned today
   challenges: text("challenges"), // Challenges faced
@@ -133,6 +136,7 @@ export type UpdateDailyLogRequest = Partial<CreateDailyLogRequest>;
 export const vocabulary = pgTable("vocabulary", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull(),
+  projectId: integer("project_id"),
   word: text("word").notNull(),
   translation: text("translation"),
   sourceLanguage: text("source_language").notNull().default("de"),
@@ -147,3 +151,35 @@ export type Vocabulary = typeof vocabulary.$inferSelect;
 export type InsertVocabulary = z.infer<typeof insertVocabularySchema>;
 export type CreateVocabularyRequest = Omit<InsertVocabulary, 'userId'>;
 export type UpdateVocabularyRequest = Partial<CreateVocabularyRequest>;
+
+// User Projects (Internship tracking)
+export const userProjects = pgTable("user_projects", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  company: text("company").notNull(),
+  location: text("location"),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date"),
+  status: text("status", { enum: ["active", "completed", "archived"] }).notNull().default("active"),
+  // Completion feedback
+  feedback: text("feedback"),
+  selfReflection: text("self_reflection"),
+  skillsLearned: text("skills_learned"),
+  rating: integer("rating"), // 1-5 rating
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertUserProjectSchema = createInsertSchema(userProjects).omit({ id: true, createdAt: true, updatedAt: true, userId: true, completedAt: true });
+export type UserProject = typeof userProjects.$inferSelect;
+export type InsertUserProject = z.infer<typeof insertUserProjectSchema>;
+export type CreateUserProjectRequest = Omit<InsertUserProject, 'userId'>;
+export type UpdateUserProjectRequest = Partial<CreateUserProjectRequest>;
+export type CompleteProjectRequest = {
+  feedback?: string;
+  selfReflection?: string;
+  skillsLearned?: string;
+  rating?: number;
+};

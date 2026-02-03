@@ -2,7 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
-import { insertVocabularySchema } from "@shared/schema";
+import { insertVocabularySchema, insertUserProjectSchema } from "@shared/schema";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import multer from "multer";
@@ -358,6 +358,88 @@ export async function registerRoutes(
   app.delete("/api/vocabulary/:id", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
     await storage.deleteVocabulary(Number(req.params.id), userId);
+    res.status(204).send();
+  });
+
+  // User Projects
+  app.get("/api/projects", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const projects = await storage.getUserProjects(userId);
+    res.json(projects);
+  });
+
+  app.get("/api/projects/active", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const project = await storage.getActiveProject(userId);
+    res.json(project || null);
+  });
+
+  app.get("/api/projects/:id", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const project = await storage.getUserProject(Number(req.params.id), userId);
+    if (!project) {
+      return res.status(404).json({ message: "Project not found" });
+    }
+    res.json(project);
+  });
+
+  app.get("/api/projects/:id/summary", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const projectId = Number(req.params.id);
+    const project = await storage.getUserProject(projectId, userId);
+    if (!project) {
+      return res.status(404).json({ message: "Project not found" });
+    }
+    const summary = await storage.getProjectSummary(projectId, userId);
+    res.json({ project, summary });
+  });
+
+  app.post("/api/projects", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const parsed = insertUserProjectSchema.parse(req.body);
+      const project = await storage.createUserProject(userId, parsed);
+      res.status(201).json(project);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Creation failed" });
+    }
+  });
+
+  app.put("/api/projects/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const updated = await storage.updateUserProject(Number(req.params.id), userId, req.body);
+      if (!updated) {
+        return res.status(404).json({ message: "Project not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });
+    }
+  });
+
+  app.post("/api/projects/:id/complete", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { feedback, selfReflection, skillsLearned, rating } = req.body;
+      const updated = await storage.completeUserProject(Number(req.params.id), userId, {
+        feedback,
+        selfReflection,
+        skillsLearned,
+        rating,
+      });
+      if (!updated) {
+        return res.status(404).json({ message: "Project not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Completion failed" });
+    }
+  });
+
+  app.delete("/api/projects/:id", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    await storage.deleteUserProject(Number(req.params.id), userId);
     res.status(204).send();
   });
 

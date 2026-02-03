@@ -8,6 +8,7 @@ import {
   todos,
   dailyLogs,
   vocabulary,
+  userProjects,
   type Internship,
   type InsertInternship,
   type Application,
@@ -29,7 +30,11 @@ import {
   type UpdateDailyLogRequest,
   type Vocabulary,
   type CreateVocabularyRequest,
-  type UpdateVocabularyRequest
+  type UpdateVocabularyRequest,
+  type UserProject,
+  type CreateUserProjectRequest,
+  type UpdateUserProjectRequest,
+  type CompleteProjectRequest
 } from "@shared/schema";
 import { eq, desc, and } from "drizzle-orm";
 // Re-export auth storage
@@ -278,6 +283,103 @@ export class DatabaseStorage implements IStorage {
     await db.delete(vocabulary)
       .where(and(eq(vocabulary.id, id), eq(vocabulary.userId, userId)));
     return true;
+  }
+
+  // User Projects
+  async getUserProjects(userId: string): Promise<UserProject[]> {
+    return await db.select().from(userProjects)
+      .where(eq(userProjects.userId, userId))
+      .orderBy(desc(userProjects.createdAt));
+  }
+
+  async getActiveProject(userId: string): Promise<UserProject | undefined> {
+    const [project] = await db.select().from(userProjects)
+      .where(and(eq(userProjects.userId, userId), eq(userProjects.status, "active")))
+      .orderBy(desc(userProjects.createdAt))
+      .limit(1);
+    return project;
+  }
+
+  async getUserProject(id: number, userId: string): Promise<UserProject | undefined> {
+    const [project] = await db.select().from(userProjects)
+      .where(and(eq(userProjects.id, id), eq(userProjects.userId, userId)));
+    return project;
+  }
+
+  async createUserProject(userId: string, project: CreateUserProjectRequest): Promise<UserProject> {
+    const [newProject] = await db.insert(userProjects)
+      .values({ ...project, userId })
+      .returning();
+    return newProject;
+  }
+
+  async updateUserProject(id: number, userId: string, project: UpdateUserProjectRequest): Promise<UserProject | undefined> {
+    const [updated] = await db.update(userProjects)
+      .set({ ...project, updatedAt: new Date() })
+      .where(and(eq(userProjects.id, id), eq(userProjects.userId, userId)))
+      .returning();
+    return updated;
+  }
+
+  async completeUserProject(id: number, userId: string, completion: CompleteProjectRequest): Promise<UserProject | undefined> {
+    const [updated] = await db.update(userProjects)
+      .set({
+        ...completion,
+        status: "completed",
+        completedAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(and(eq(userProjects.id, id), eq(userProjects.userId, userId)))
+      .returning();
+    return updated;
+  }
+
+  async deleteUserProject(id: number, userId: string): Promise<boolean> {
+    await db.delete(userProjects)
+      .where(and(eq(userProjects.id, id), eq(userProjects.userId, userId)));
+    return true;
+  }
+
+  // Get project summary (counts of all related data)
+  async getProjectSummary(projectId: number, userId: string): Promise<{
+    timeEntries: number;
+    totalHours: number;
+    todos: number;
+    completedTodos: number;
+    dailyLogs: number;
+    vocabulary: number;
+  }> {
+    const timeEntriesData = await db.select().from(timeEntries)
+      .where(and(eq(timeEntries.projectId, projectId), eq(timeEntries.userId, userId)));
+    
+    const todosData = await db.select().from(todos)
+      .where(and(eq(todos.projectId, projectId), eq(todos.userId, userId)));
+    
+    const dailyLogsData = await db.select().from(dailyLogs)
+      .where(and(eq(dailyLogs.projectId, projectId), eq(dailyLogs.userId, userId)));
+    
+    const vocabularyData = await db.select().from(vocabulary)
+      .where(and(eq(vocabulary.projectId, projectId), eq(vocabulary.userId, userId)));
+
+    // Calculate total hours
+    let totalMinutes = 0;
+    for (const entry of timeEntriesData) {
+      if (entry.endTime) {
+        const [startH, startM] = entry.startTime.split(":").map(Number);
+        const [endH, endM] = entry.endTime.split(":").map(Number);
+        const netMinutes = (endH * 60 + endM) - (startH * 60 + startM) - (entry.breakMinutes || 0);
+        totalMinutes += Math.max(0, netMinutes);
+      }
+    }
+
+    return {
+      timeEntries: timeEntriesData.length,
+      totalHours: Math.round((totalMinutes / 60) * 100) / 100,
+      todos: todosData.length,
+      completedTodos: todosData.filter(t => t.completed).length,
+      dailyLogs: dailyLogsData.length,
+      vocabulary: vocabularyData.length,
+    };
   }
 }
 
