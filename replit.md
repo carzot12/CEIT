@@ -12,7 +12,7 @@ An English-language internship logbook for civil engineering students. The appli
 - **To-Do Lists**: Task management with priority levels (low/medium/high), due dates, completion tracking, CSV export and print
 - **Daily Logbook**: Document learning experiences, challenges faced, and problems encountered during internship
 - **Vocabulary Register**: Collect technical terms with manual translation entry, supports 10 languages (de, en, es, fr, it, pt, tr, pl, ru, zh), CSV export and print functionality
-- **Company Settings**: Customizable branding with logo upload and construction site details
+- **Company Settings**: Company name, construction site details, contact information
 - **Account Management**: Delete account feature removes all user data (projects, entries, logs, vocabulary) and allows re-registration
 
 ## User Preferences

@@ -8,16 +8,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { ArrowLeft, Building2, Upload, Save, Loader2, Trash2, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Building2, Save, Loader2, Trash2, AlertTriangle } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { CompanySettings } from "@shared/schema";
 
 export default function SettingsPage() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
-  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-  const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
   const { data: settings, isLoading } = useQuery<CompanySettings | null>({
     queryKey: ["/api/company-settings"],
@@ -58,29 +56,6 @@ export default function SettingsPage() {
     },
   });
 
-  const uploadLogoMutation = useMutation({
-    mutationFn: async (file: File) => {
-      const formData = new FormData();
-      formData.append("logo", file);
-      const res = await fetch("/api/company-settings/logo", {
-        method: "POST",
-        body: formData,
-        credentials: "include",
-      });
-      if (!res.ok) throw new Error("Upload failed");
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/company-settings"] });
-      setLogoFile(null);
-      setLogoPreview(null);
-      toast({ title: "Logo uploaded", description: "Your company logo has been updated." });
-    },
-    onError: () => {
-      toast({ title: "Error", description: "Logo could not be uploaded.", variant: "destructive" });
-    },
-  });
-
   const deleteAccountMutation = useMutation({
     mutationFn: async () => {
       return await apiRequest("DELETE", "/api/user/account");
@@ -95,27 +70,9 @@ export default function SettingsPage() {
     },
   });
 
-  const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setLogoFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setLogoPreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     updateSettingsMutation.mutate(formData);
-  };
-
-  const handleLogoUpload = () => {
-    if (logoFile) {
-      uploadLogoMutation.mutate(logoFile);
-    }
   };
 
   if (isLoading) {
@@ -125,8 +82,6 @@ export default function SettingsPage() {
       </div>
     );
   }
-
-  const currentLogo = logoPreview || settings?.logoUrl;
 
   return (
     <div className="min-h-screen bg-background">
@@ -145,48 +100,6 @@ export default function SettingsPage() {
       </header>
 
       <main className="max-w-4xl mx-auto p-6 space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Company Logo</CardTitle>
-            <CardDescription>Upload your company logo. It will be displayed on the homepage and login.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center gap-6">
-              <div className="w-32 h-32 border-2 border-dashed rounded-lg flex items-center justify-center bg-muted overflow-hidden">
-                {currentLogo ? (
-                  <img src={currentLogo} alt="Logo" className="w-full h-full object-contain" />
-                ) : (
-                  <Upload className="h-8 w-8 text-muted-foreground" />
-                )}
-              </div>
-              <div className="space-y-2">
-                <Input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleLogoChange}
-                  className="max-w-xs"
-                  data-testid="input-logo"
-                />
-                <p className="text-sm text-muted-foreground">JPG, PNG, SVG or WebP. Max 5MB.</p>
-                {logoFile && (
-                  <Button
-                    onClick={handleLogoUpload}
-                    disabled={uploadLogoMutation.isPending}
-                    data-testid="button-upload-logo"
-                  >
-                    {uploadLogoMutation.isPending ? (
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                    ) : (
-                      <Upload className="h-4 w-4 mr-2" />
-                    )}
-                    Upload Logo
-                  </Button>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
         <Card>
           <CardHeader>
             <CardTitle>Company Information</CardTitle>
