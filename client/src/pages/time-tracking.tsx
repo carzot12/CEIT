@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Clock, Calendar, Plus, Pencil, Trash2, TrendingUp, Timer, Coffee } from "lucide-react";
+import { Clock, Calendar, Plus, Pencil, Trash2, TrendingUp, Timer, Coffee, Download, Printer } from "lucide-react";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, isWithinInterval, parseISO } from "date-fns";
 import type { TimeEntry } from "@shared/schema";
 
@@ -189,6 +189,110 @@ export default function TimeTrackingPage() {
     }
   };
 
+  const handleExport = () => {
+    if (!entries || entries.length === 0) {
+      toast({ title: "No time entries to export", variant: "destructive" });
+      return;
+    }
+
+    const csv = [
+      ["Date", "Start Time", "End Time", "Break (min)", "Net Hours", "Notes"].join(";"),
+      ...entries
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .map((entry) => {
+          const netHours = calculateNetHours(entry.startTime, entry.endTime, entry.breakMinutes || 0);
+          return [
+            format(new Date(entry.date), "yyyy-MM-dd"),
+            entry.startTime,
+            entry.endTime || "",
+            entry.breakMinutes || 0,
+            netHours.toFixed(2),
+            entry.notes || "",
+          ].join(";");
+        }),
+    ].join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "time_entries.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+    toast({ title: "Export successful" });
+  };
+
+  const handlePrint = () => {
+    if (!entries || entries.length === 0) {
+      toast({ title: "No time entries to print", variant: "destructive" });
+      return;
+    }
+
+    const sortedEntries = [...entries].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const totalHours = sortedEntries.reduce((acc, entry) => {
+      return acc + calculateNetHours(entry.startTime, entry.endTime, entry.breakMinutes || 0);
+    }, 0);
+
+    const printContent = `
+      <html>
+        <head>
+          <title>Time Tracking Report</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            h1 { color: #333; margin-bottom: 10px; }
+            .summary { margin-bottom: 20px; padding: 10px; background: #f5f5f5; border-radius: 4px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+            th { background-color: #f5f5f5; font-weight: bold; }
+            tr:nth-child(even) { background-color: #fafafa; }
+            .total { font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          <h1>Time Tracking Report</h1>
+          <div class="summary">
+            <strong>Total Hours:</strong> ${formatHours(totalHours)} | 
+            <strong>Entries:</strong> ${sortedEntries.length}
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Break</th>
+                <th>Net Hours</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sortedEntries.map((entry) => {
+                const netHours = calculateNetHours(entry.startTime, entry.endTime, entry.breakMinutes || 0);
+                return `
+                  <tr>
+                    <td>${format(new Date(entry.date), "MMM dd, yyyy")}</td>
+                    <td>${entry.startTime}</td>
+                    <td>${entry.endTime || "-"}</td>
+                    <td>${entry.breakMinutes || 0}m</td>
+                    <td>${formatHours(netHours)}</td>
+                    <td>${entry.notes || "-"}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </body>
+      </html>
+    `;
+
+    const printWindow = window.open("", "_blank");
+    if (printWindow) {
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      printWindow.print();
+    }
+  };
+
   const statCards = [
     {
       title: "This Week",
@@ -226,14 +330,34 @@ export default function TimeTrackingPage() {
             </h1>
             <p className="text-muted-foreground mt-1">Track your working hours and breaks</p>
           </div>
-          <Button
-            onClick={() => handleOpenForm()}
-            className="gradient-primary border-0 shadow-lg shadow-primary/20"
-            data-testid="button-add-entry"
-          >
-            <Plus className="mr-2 w-4 h-4" />
-            Add Time Entry
-          </Button>
+          <div className="flex gap-2 flex-wrap">
+            <Button
+              variant="outline"
+              onClick={handleExport}
+              disabled={!entries?.length}
+              data-testid="button-export"
+            >
+              <Download className="mr-2 w-4 h-4" />
+              Export
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handlePrint}
+              disabled={!entries?.length}
+              data-testid="button-print"
+            >
+              <Printer className="mr-2 w-4 h-4" />
+              Print
+            </Button>
+            <Button
+              onClick={() => handleOpenForm()}
+              className="gradient-primary border-0 shadow-lg shadow-primary/20"
+              data-testid="button-add-entry"
+            >
+              <Plus className="mr-2 w-4 h-4" />
+              Add Time Entry
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

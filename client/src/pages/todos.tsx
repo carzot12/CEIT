@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, CheckCircle2, Circle, Calendar } from "lucide-react";
+import { Plus, Trash2, CheckCircle2, Circle, Calendar, Download, Printer } from "lucide-react";
 import { format } from "date-fns";
 import type { Todo } from "@shared/schema";
 
@@ -91,6 +91,115 @@ export default function TodosPage() {
     }
   };
 
+  const handleExport = () => {
+    if (!todos || todos.length === 0) {
+      toast({ title: "No todos to export", variant: "destructive" });
+      return;
+    }
+
+    const csv = [
+      ["Title", "Priority", "Due Date", "Status"].join(";"),
+      ...todos.map((todo) => [
+        todo.title,
+        todo.priority || "medium",
+        todo.dueDate ? format(new Date(todo.dueDate), "yyyy-MM-dd") : "",
+        todo.completed ? "Completed" : "Active",
+      ].join(";")),
+    ].join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "todos.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+    toast({ title: "Export successful" });
+  };
+
+  const handlePrint = () => {
+    if (!todos || todos.length === 0) {
+      toast({ title: "No todos to print", variant: "destructive" });
+      return;
+    }
+
+    const printContent = `
+      <html>
+        <head>
+          <title>Todo List</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            h1 { color: #333; margin-bottom: 10px; }
+            h2 { color: #666; margin-top: 20px; margin-bottom: 10px; }
+            .summary { margin-bottom: 20px; padding: 10px; background: #f5f5f5; border-radius: 4px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+            th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+            th { background-color: #f5f5f5; font-weight: bold; }
+            tr:nth-child(even) { background-color: #fafafa; }
+            .completed { text-decoration: line-through; color: #999; }
+            .priority-high { color: #dc2626; font-weight: bold; }
+            .priority-medium { color: #f59e0b; }
+            .priority-low { color: #10b981; }
+          </style>
+        </head>
+        <body>
+          <h1>Todo List</h1>
+          <div class="summary">
+            <strong>Active:</strong> ${activeTodos.length} | 
+            <strong>Completed:</strong> ${completedTodos.length}
+          </div>
+          
+          <h2>Active Tasks</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Due Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${activeTodos.length > 0 ? activeTodos.map((todo) => `
+                <tr>
+                  <td>${todo.title}</td>
+                  <td class="priority-${todo.priority || 'medium'}">${todo.priority || "medium"}</td>
+                  <td>${todo.dueDate ? format(new Date(todo.dueDate), "MMM dd, yyyy") : "-"}</td>
+                </tr>
+              `).join("") : '<tr><td colspan="3">No active tasks</td></tr>'}
+            </tbody>
+          </table>
+
+          <h2>Completed Tasks</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Due Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${completedTodos.length > 0 ? completedTodos.map((todo) => `
+                <tr>
+                  <td class="completed">${todo.title}</td>
+                  <td>${todo.priority || "medium"}</td>
+                  <td>${todo.dueDate ? format(new Date(todo.dueDate), "MMM dd, yyyy") : "-"}</td>
+                </tr>
+              `).join("") : '<tr><td colspan="3">No completed tasks</td></tr>'}
+            </tbody>
+          </table>
+        </body>
+      </html>
+    `;
+
+    const printWindow = window.open("", "_blank");
+    if (printWindow) {
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      printWindow.print();
+    }
+  };
+
   const TodoItem = ({ todo }: { todo: Todo }) => (
     <div
       className="flex items-center gap-3 p-4 border rounded-lg bg-white hover-elevate"
@@ -138,11 +247,33 @@ export default function TodosPage() {
   return (
     <Layout>
       <div className="space-y-8 max-w-4xl mx-auto">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
-            Todo <span className="text-gradient">List</span>
-          </h1>
-          <p className="text-muted-foreground mt-1">Manage your tasks and stay organized</p>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
+              Todo <span className="text-gradient">List</span>
+            </h1>
+            <p className="text-muted-foreground mt-1">Manage your tasks and stay organized</p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={handleExport}
+              disabled={!todos?.length}
+              data-testid="button-export"
+            >
+              <Download className="mr-2 w-4 h-4" />
+              Export
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handlePrint}
+              disabled={!todos?.length}
+              data-testid="button-print"
+            >
+              <Printer className="mr-2 w-4 h-4" />
+              Print
+            </Button>
+          </div>
         </div>
 
         <Card className="border-border/50">
