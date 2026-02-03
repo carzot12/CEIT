@@ -2,6 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
+import { insertVocabularySchema } from "@shared/schema";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import multer from "multer";
@@ -320,13 +321,13 @@ export async function registerRoutes(
   app.post("/api/vocabulary", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { word, translation, sourceLanguage, targetLanguage, description } = req.body;
+      const parsed = insertVocabularySchema.parse(req.body);
       const vocab = await storage.createVocabulary(userId, {
-        word,
-        translation,
-        sourceLanguage: sourceLanguage || "de",
-        targetLanguage: targetLanguage || "en",
-        description,
+        word: parsed.word,
+        translation: parsed.translation,
+        sourceLanguage: parsed.sourceLanguage || "de",
+        targetLanguage: parsed.targetLanguage || "en",
+        description: parsed.description,
       });
       res.status(201).json(vocab);
     } catch (err) {
