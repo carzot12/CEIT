@@ -86,6 +86,9 @@ export interface IStorage {
 
   // Active Project
   getActiveProject(userId: string): Promise<UserProject | undefined>;
+
+  // Delete all user data
+  deleteAllUserData(userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -403,6 +406,19 @@ export class DatabaseStorage implements IStorage {
       dailyLogs: dailyLogsData.length,
       vocabulary: vocabularyData.length,
     };
+  }
+
+  // Delete all user data for account deletion
+  async deleteAllUserData(userId: string): Promise<boolean> {
+    // Delete in order to respect foreign key constraints (if any)
+    await db.delete(vocabulary).where(eq(vocabulary.userId, userId));
+    await db.delete(dailyLogs).where(eq(dailyLogs.userId, userId));
+    await db.delete(todos).where(eq(todos.userId, userId));
+    await db.delete(timeEntries).where(eq(timeEntries.userId, userId));
+    await db.delete(userProjects).where(eq(userProjects.userId, userId));
+    await db.delete(applications).where(eq(applications.userId, userId));
+    await db.delete(users).where(eq(users.id, userId));
+    return true;
   }
 }
 

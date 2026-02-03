@@ -164,6 +164,28 @@ export async function registerRoutes(
     }
   });
 
+  // Delete Account - removes all user data and logs out
+  app.delete("/api/user/account", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.deleteAllUserData(userId);
+      // Destroy session
+      req.logout((err: any) => {
+        if (err) {
+          return res.status(500).json({ message: "Logout failed" });
+        }
+        req.session.destroy((sessionErr: any) => {
+          if (sessionErr) {
+            return res.status(500).json({ message: "Session destruction failed" });
+          }
+          res.json({ success: true, message: "Account deleted successfully" });
+        });
+      });
+    } catch (err) {
+      res.status(500).json({ message: err instanceof Error ? err.message : "Account deletion failed" });
+    }
+  });
+
   // Active Project
   app.get("/api/projects/active", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
