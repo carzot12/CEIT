@@ -10,7 +10,8 @@ import {
   ListTodo,
   BookOpen,
   Ruler,
-  Languages
+  Languages,
+  FolderKanban
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -27,6 +28,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "My Internships", href: "/projects", icon: FolderKanban },
     { name: "Time Tracking", href: "/time-tracking", icon: Clock },
     { name: "Daily Logbook", href: "/daily-log", icon: BookOpen },
     { name: "Todos", href: "/todos", icon: ListTodo },
