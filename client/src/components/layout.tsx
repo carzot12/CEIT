@@ -9,7 +9,8 @@ import {
   Clock,
   ListTodo,
   BookOpen,
-  Ruler
+  Ruler,
+  Languages
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -29,6 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { name: "Time Tracking", href: "/time-tracking", icon: Clock },
     { name: "Daily Logbook", href: "/daily-log", icon: BookOpen },
     { name: "Todos", href: "/todos", icon: ListTodo },
+    { name: "Vocabulary", href: "/vocabulary", icon: Languages },
     { name: "Settings", href: "/settings", icon: Settings },
   ];
 

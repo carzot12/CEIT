@@ -14,6 +14,7 @@ import OnboardingPage from "@/pages/onboarding";
 import TimeTrackingPage from "@/pages/time-tracking";
 import TodosPage from "@/pages/todos";
 import DailyLogPage from "@/pages/daily-log";
+import VocabularyPage from "@/pages/vocabulary";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user, isLoading } = useAuth();
@@ -72,6 +73,9 @@ function Router() {
       </Route>
       <Route path="/daily-log">
         <ProtectedRoute component={DailyLogPage} />
+      </Route>
+      <Route path="/vocabulary">
+        <ProtectedRoute component={VocabularyPage} />
       </Route>
 
       {/* Fallback */}
