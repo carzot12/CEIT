@@ -164,10 +164,18 @@ export async function registerRoutes(
     }
   });
 
-  // Time Entries
+  // Active Project
+  app.get("/api/projects/active", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const activeProject = await storage.getActiveProject(userId);
+    res.json(activeProject || null);
+  });
+
+  // Time Entries - filter by active project
   app.get("/api/time-entries", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
-    const entries = await storage.getTimeEntries(userId);
+    const activeProject = await storage.getActiveProject(userId);
+    const entries = await storage.getTimeEntries(userId, activeProject?.id);
     res.json(entries);
   });
 
@@ -175,13 +183,19 @@ export async function registerRoutes(
     try {
       const userId = req.user.claims.sub;
       const { date, startTime, endTime, breakMinutes, notes, projectId } = req.body;
+      // Auto-assign to active project if not specified
+      let assignedProjectId = projectId;
+      if (!assignedProjectId) {
+        const activeProject = await storage.getActiveProject(userId);
+        assignedProjectId = activeProject?.id || null;
+      }
       const entry = await storage.createTimeEntry(userId, {
         date: new Date(date),
         startTime,
         endTime,
         breakMinutes: breakMinutes || 0,
         notes,
-        projectId: projectId || null,
+        projectId: assignedProjectId,
       });
       res.status(201).json(entry);
     } catch (err) {
@@ -216,10 +230,11 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Todos
+  // Todos - filter by active project
   app.get("/api/todos", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
-    const todos = await storage.getTodos(userId);
+    const activeProject = await storage.getActiveProject(userId);
+    const todos = await storage.getTodos(userId, activeProject?.id);
     res.json(todos);
   });
 
@@ -227,11 +242,17 @@ export async function registerRoutes(
     try {
       const userId = req.user.claims.sub;
       const { title, priority, dueDate, projectId } = req.body;
+      // Auto-assign to active project if not specified
+      let assignedProjectId = projectId;
+      if (!assignedProjectId) {
+        const activeProject = await storage.getActiveProject(userId);
+        assignedProjectId = activeProject?.id || null;
+      }
       const todo = await storage.createTodo(userId, {
         title,
         priority: priority || "medium",
         dueDate: dueDate ? new Date(dueDate) : null,
-        projectId: projectId || null,
+        projectId: assignedProjectId,
       });
       res.status(201).json(todo);
     } catch (err) {
@@ -265,10 +286,11 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Daily Logs
+  // Daily Logs - filter by active project
   app.get("/api/daily-logs", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
-    const logs = await storage.getDailyLogs(userId);
+    const activeProject = await storage.getActiveProject(userId);
+    const logs = await storage.getDailyLogs(userId, activeProject?.id);
     res.json(logs);
   });
 
@@ -276,13 +298,19 @@ export async function registerRoutes(
     try {
       const userId = req.user.claims.sub;
       const { date, learned, challenges, problems, notes, projectId } = req.body;
+      // Auto-assign to active project if not specified
+      let assignedProjectId = projectId;
+      if (!assignedProjectId) {
+        const activeProject = await storage.getActiveProject(userId);
+        assignedProjectId = activeProject?.id || null;
+      }
       const log = await storage.createDailyLog(userId, {
         date: new Date(date),
         learned,
         challenges,
         problems,
         notes,
-        projectId: projectId || null,
+        projectId: assignedProjectId,
       });
       res.status(201).json(log);
     } catch (err) {
@@ -317,10 +345,11 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Vocabulary
+  // Vocabulary - filter by active project
   app.get("/api/vocabulary", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
-    const vocab = await storage.getVocabulary(userId);
+    const activeProject = await storage.getActiveProject(userId);
+    const vocab = await storage.getVocabulary(userId, activeProject?.id);
     res.json(vocab);
   });
 
@@ -328,13 +357,19 @@ export async function registerRoutes(
     try {
       const userId = req.user.claims.sub;
       const parsed = insertVocabularySchema.parse(req.body);
+      // Auto-assign to active project if not specified
+      let assignedProjectId = parsed.projectId;
+      if (!assignedProjectId) {
+        const activeProject = await storage.getActiveProject(userId);
+        assignedProjectId = activeProject?.id || null;
+      }
       const vocab = await storage.createVocabulary(userId, {
         word: parsed.word,
         translation: parsed.translation,
         sourceLanguage: parsed.sourceLanguage || "de",
         targetLanguage: parsed.targetLanguage || "en",
         description: parsed.description,
-        projectId: parsed.projectId || null,
+        projectId: assignedProjectId,
       });
       res.status(201).json(vocab);
     } catch (err) {

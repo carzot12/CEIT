@@ -59,30 +59,33 @@ export interface IStorage {
   updateUserProfile(userId: string, profile: Partial<User>): Promise<User | undefined>;
 
   // Time Entries
-  getTimeEntries(userId: string): Promise<TimeEntry[]>;
+  getTimeEntries(userId: string, projectId?: number): Promise<TimeEntry[]>;
   getTimeEntry(id: number, userId: string): Promise<TimeEntry | undefined>;
   createTimeEntry(userId: string, entry: CreateTimeEntryRequest): Promise<TimeEntry>;
   updateTimeEntry(id: number, userId: string, entry: UpdateTimeEntryRequest): Promise<TimeEntry | undefined>;
   deleteTimeEntry(id: number, userId: string): Promise<boolean>;
 
   // Todos
-  getTodos(userId: string): Promise<Todo[]>;
+  getTodos(userId: string, projectId?: number): Promise<Todo[]>;
   createTodo(userId: string, todo: CreateTodoRequest): Promise<Todo>;
   updateTodo(id: number, userId: string, todo: UpdateTodoRequest): Promise<Todo | undefined>;
   deleteTodo(id: number, userId: string): Promise<boolean>;
 
   // Daily Logs
-  getDailyLogs(userId: string): Promise<DailyLog[]>;
+  getDailyLogs(userId: string, projectId?: number): Promise<DailyLog[]>;
   getDailyLog(id: number, userId: string): Promise<DailyLog | undefined>;
   createDailyLog(userId: string, log: CreateDailyLogRequest): Promise<DailyLog>;
   updateDailyLog(id: number, userId: string, log: UpdateDailyLogRequest): Promise<DailyLog | undefined>;
   deleteDailyLog(id: number, userId: string): Promise<boolean>;
 
   // Vocabulary
-  getVocabulary(userId: string): Promise<Vocabulary[]>;
+  getVocabulary(userId: string, projectId?: number): Promise<Vocabulary[]>;
   createVocabulary(userId: string, vocab: CreateVocabularyRequest): Promise<Vocabulary>;
   updateVocabulary(id: number, userId: string, vocab: UpdateVocabularyRequest): Promise<Vocabulary | undefined>;
   deleteVocabulary(id: number, userId: string): Promise<boolean>;
+
+  // Active Project
+  getActiveProject(userId: string): Promise<UserProject | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -162,7 +165,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Time Entries
-  async getTimeEntries(userId: string): Promise<TimeEntry[]> {
+  async getTimeEntries(userId: string, projectId?: number): Promise<TimeEntry[]> {
+    if (projectId !== undefined) {
+      return await db.select().from(timeEntries)
+        .where(and(eq(timeEntries.userId, userId), eq(timeEntries.projectId, projectId)))
+        .orderBy(desc(timeEntries.date));
+    }
     return await db.select().from(timeEntries)
       .where(eq(timeEntries.userId, userId))
       .orderBy(desc(timeEntries.date));
@@ -196,7 +204,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Todos
-  async getTodos(userId: string): Promise<Todo[]> {
+  async getTodos(userId: string, projectId?: number): Promise<Todo[]> {
+    if (projectId !== undefined) {
+      return await db.select().from(todos)
+        .where(and(eq(todos.userId, userId), eq(todos.projectId, projectId)))
+        .orderBy(desc(todos.createdAt));
+    }
     return await db.select().from(todos)
       .where(eq(todos.userId, userId))
       .orderBy(desc(todos.createdAt));
@@ -224,7 +237,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Daily Logs
-  async getDailyLogs(userId: string): Promise<DailyLog[]> {
+  async getDailyLogs(userId: string, projectId?: number): Promise<DailyLog[]> {
+    if (projectId !== undefined) {
+      return await db.select().from(dailyLogs)
+        .where(and(eq(dailyLogs.userId, userId), eq(dailyLogs.projectId, projectId)))
+        .orderBy(desc(dailyLogs.date));
+    }
     return await db.select().from(dailyLogs)
       .where(eq(dailyLogs.userId, userId))
       .orderBy(desc(dailyLogs.date));
@@ -258,7 +276,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Vocabulary
-  async getVocabulary(userId: string): Promise<Vocabulary[]> {
+  async getVocabulary(userId: string, projectId?: number): Promise<Vocabulary[]> {
+    if (projectId !== undefined) {
+      return await db.select().from(vocabulary)
+        .where(and(eq(vocabulary.userId, userId), eq(vocabulary.projectId, projectId)))
+        .orderBy(desc(vocabulary.createdAt));
+    }
     return await db.select().from(vocabulary)
       .where(eq(vocabulary.userId, userId))
       .orderBy(desc(vocabulary.createdAt));

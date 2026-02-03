@@ -11,12 +11,13 @@ import {
   BookOpen,
   Ruler,
   Languages,
-  FolderKanban
+  FolderKanban,
+  Building2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
-import type { CompanySettings } from "@shared/schema";
+import type { CompanySettings, UserProject } from "@shared/schema";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -24,6 +25,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const { data: companySettings } = useQuery<CompanySettings | null>({
     queryKey: ["/api/company-settings"],
+  });
+  const { data: activeProject } = useQuery<UserProject | null>({
+    queryKey: ["/api/projects/active"],
   });
 
   const navigation = [
@@ -49,10 +53,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           )}
           <div>
             <h1 className="font-display font-bold text-foreground">
-              {companySettings?.companyName || "PRAKTIKUM"}
+              {activeProject?.company || companySettings?.companyName || "PRAKTIKUM"}
             </h1>
             <p className="text-xs text-muted-foreground uppercase tracking-wider">
-              {companySettings?.constructionSite || "Logbook"}
+              {activeProject?.title || companySettings?.constructionSite || "Logbook"}
             </p>
           </div>
         </Link>
