@@ -44,13 +44,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col h-full bg-card">
       <div className="p-6 border-b border-border">
         <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
-          {companySettings?.logoUrl ? (
-            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain" />
-          ) : (
-            <div className="w-8 h-8 bg-primary flex items-center justify-center">
-              <Ruler className="w-4 h-4 text-primary-foreground" />
-            </div>
-          )}
+          <div className="w-8 h-8 bg-primary flex items-center justify-center">
+            <Ruler className="w-4 h-4 text-primary-foreground" />
+          </div>
           <div>
             <h1 className="font-display font-bold text-foreground">
               {activeProject?.company || companySettings?.companyName || "PRAKTIKUM"}
@@ -121,15 +117,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile Header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-card/95 backdrop-blur-sm flex items-center justify-between px-4 z-40 border-b border-border">
         <div className="flex items-center gap-3">
-          {companySettings?.logoUrl ? (
-            <img src={companySettings.logoUrl} alt="Logo" className="h-8 w-8 object-contain" />
-          ) : (
-            <div className="w-8 h-8 bg-primary flex items-center justify-center">
-              <Ruler className="w-4 h-4 text-primary-foreground" />
-            </div>
-          )}
+          <div className="w-8 h-8 bg-primary flex items-center justify-center">
+            <Ruler className="w-4 h-4 text-primary-foreground" />
+          </div>
           <span className="font-display font-bold text-foreground">
-            {companySettings?.companyName || "PRAKTIKUM"}
+            {activeProject?.company || companySettings?.companyName || "PRAKTIKUM"}
           </span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
