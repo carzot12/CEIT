@@ -128,3 +128,22 @@ export type DailyLog = typeof dailyLogs.$inferSelect;
 export type InsertDailyLog = z.infer<typeof insertDailyLogSchema>;
 export type CreateDailyLogRequest = Omit<InsertDailyLog, 'userId'>;
 export type UpdateDailyLogRequest = Partial<CreateDailyLogRequest>;
+
+// Vocabulary
+export const vocabulary = pgTable("vocabulary", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  word: text("word").notNull(),
+  translation: text("translation"),
+  sourceLanguage: text("source_language").notNull().default("de"),
+  targetLanguage: text("target_language").notNull().default("en"),
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertVocabularySchema = createInsertSchema(vocabulary).omit({ id: true, createdAt: true, updatedAt: true, userId: true });
+export type Vocabulary = typeof vocabulary.$inferSelect;
+export type InsertVocabulary = z.infer<typeof insertVocabularySchema>;
+export type CreateVocabularyRequest = Omit<InsertVocabulary, 'userId'>;
+export type UpdateVocabularyRequest = Partial<CreateVocabularyRequest>;
