@@ -64,7 +64,7 @@ export default function VocabularyPage() {
 
   const handleAdd = async () => {
     if (!word.trim()) {
-      toast({ title: "Bitte ein Wort eingeben", variant: "destructive" });
+      toast({ title: "Please enter a word", variant: "destructive" });
       return;
     }
     try {
@@ -78,11 +78,11 @@ export default function VocabularyPage() {
       setWord("");
       setTranslation("");
       setDescription("");
-      toast({ title: "Vokabel hinzugefügt" });
+      toast({ title: "Vocabulary added successfully" });
     } catch (error) {
       toast({
-        title: "Fehler",
-        description: error instanceof Error ? error.message : "Fehler beim Hinzufügen",
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to add vocabulary",
         variant: "destructive",
       });
     }
@@ -91,11 +91,11 @@ export default function VocabularyPage() {
   const handleDelete = async (id: number) => {
     try {
       await deleteVocab.mutateAsync(id);
-      toast({ title: "Vokabel gelöscht" });
+      toast({ title: "Vocabulary deleted" });
     } catch (error) {
       toast({
-        title: "Fehler",
-        description: "Fehler beim Löschen",
+        title: "Error",
+        description: "Failed to delete vocabulary",
         variant: "destructive",
       });
     }
@@ -103,12 +103,12 @@ export default function VocabularyPage() {
 
   const handleExport = () => {
     if (!vocabulary || vocabulary.length === 0) {
-      toast({ title: "Keine Vokabeln zum Exportieren", variant: "destructive" });
+      toast({ title: "No vocabulary to export", variant: "destructive" });
       return;
     }
 
     const csv = [
-      ["Wort", "Übersetzung", "Quellsprache", "Zielsprache", "Beschreibung"].join(";"),
+      ["Word", "Translation", "Source Language", "Target Language", "Description"].join(";"),
       ...vocabulary.map((v) =>
         [v.word, v.translation || "", v.sourceLanguage, v.targetLanguage, v.description || ""].join(";")
       ),
@@ -118,22 +118,22 @@ export default function VocabularyPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "vokabelliste.csv";
+    link.download = "vocabulary_list.csv";
     link.click();
     URL.revokeObjectURL(url);
-    toast({ title: "Export erfolgreich" });
+    toast({ title: "Export successful" });
   };
 
   const handlePrint = () => {
     if (!vocabulary || vocabulary.length === 0) {
-      toast({ title: "Keine Vokabeln zum Drucken", variant: "destructive" });
+      toast({ title: "No vocabulary to print", variant: "destructive" });
       return;
     }
 
     const printContent = `
       <html>
         <head>
-          <title>Vokabelliste</title>
+          <title>Vocabulary List</title>
           <style>
             body { font-family: Arial, sans-serif; padding: 20px; }
             h1 { color: #333; margin-bottom: 20px; }
@@ -144,13 +144,13 @@ export default function VocabularyPage() {
           </style>
         </head>
         <body>
-          <h1>Vokabelliste</h1>
+          <h1>Vocabulary List</h1>
           <table>
             <thead>
               <tr>
-                <th>Wort</th>
-                <th>Übersetzung</th>
-                <th>Beschreibung</th>
+                <th>Word</th>
+                <th>Translation</th>
+                <th>Description</th>
               </tr>
             </thead>
             <tbody>
@@ -185,9 +185,9 @@ export default function VocabularyPage() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
-              Vokabel <span className="text-gradient">Liste</span>
+              Vocabulary <span className="text-gradient">Register</span>
             </h1>
-            <p className="text-muted-foreground mt-1">Fachbegriffe und Übersetzungen sammeln</p>
+            <p className="text-muted-foreground mt-1">Collect technical terms and translations</p>
           </div>
           <div className="flex gap-2">
             <Button
@@ -206,24 +206,24 @@ export default function VocabularyPage() {
               data-testid="button-print"
             >
               <Printer className="mr-2 w-4 h-4" />
-              Drucken
+              Print
             </Button>
           </div>
         </div>
 
         <Card className="border-border/50">
           <CardHeader>
-            <CardTitle className="text-xl font-bold">Neue Vokabel hinzufügen</CardTitle>
+            <CardTitle className="text-xl font-bold">Add New Vocabulary</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1">
-                  <label className="text-sm font-medium mb-1.5 block">Sprachen</label>
+                  <label className="text-sm font-medium mb-1.5 block">Languages</label>
                   <div className="flex items-center gap-2">
                     <Select value={sourceLanguage} onValueChange={setSourceLanguage}>
                       <SelectTrigger className="w-full" data-testid="select-source-lang">
-                        <SelectValue placeholder="Von" />
+                        <SelectValue placeholder="From" />
                       </SelectTrigger>
                       <SelectContent>
                         {languages.map((lang) => (
@@ -236,7 +236,7 @@ export default function VocabularyPage() {
                     <Languages className="w-5 h-5 text-muted-foreground flex-shrink-0" />
                     <Select value={targetLanguage} onValueChange={setTargetLanguage}>
                       <SelectTrigger className="w-full" data-testid="select-target-lang">
-                        <SelectValue placeholder="Nach" />
+                        <SelectValue placeholder="To" />
                       </SelectTrigger>
                       <SelectContent>
                         {languages.map((lang) => (
@@ -252,18 +252,18 @@ export default function VocabularyPage() {
 
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1">
-                  <label className="text-sm font-medium mb-1.5 block">Wort</label>
+                  <label className="text-sm font-medium mb-1.5 block">Word</label>
                   <Input
-                    placeholder="z.B. Schalung"
+                    placeholder="e.g. Formwork"
                     value={word}
                     onChange={(e) => setWord(e.target.value)}
                     data-testid="input-word"
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="text-sm font-medium mb-1.5 block">Übersetzung</label>
+                  <label className="text-sm font-medium mb-1.5 block">Translation</label>
                   <Input
-                    placeholder="z.B. Formwork"
+                    placeholder="e.g. Schalung"
                     value={translation}
                     onChange={(e) => setTranslation(e.target.value)}
                     data-testid="input-translation"
@@ -272,9 +272,9 @@ export default function VocabularyPage() {
               </div>
 
               <div>
-                <label className="text-sm font-medium mb-1.5 block">Beschreibung (optional)</label>
+                <label className="text-sm font-medium mb-1.5 block">Description (optional)</label>
                 <Textarea
-                  placeholder="Zusätzliche Erklärung oder Kontext..."
+                  placeholder="Additional explanation or context..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={2}
@@ -289,7 +289,7 @@ export default function VocabularyPage() {
                 data-testid="button-add-vocab"
               >
                 <Plus className="mr-2 w-4 h-4" />
-                {createVocab.isPending ? "Wird hinzugefügt..." : "Hinzufügen"}
+                {createVocab.isPending ? "Adding..." : "Add"}
               </Button>
             </div>
           </CardContent>
@@ -301,7 +301,7 @@ export default function VocabularyPage() {
               <Languages className="w-3 h-3 text-white" />
             </div>
             <CardTitle className="text-xl font-bold">
-              Vokabeln ({vocabulary?.length || 0})
+              Vocabulary ({vocabulary?.length || 0})
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -353,7 +353,7 @@ export default function VocabularyPage() {
             ) : (
               <div className="text-center py-8 text-muted-foreground">
                 <Languages className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                <p>Noch keine Vokabeln. Füge oben welche hinzu!</p>
+                <p>No vocabulary yet. Add some above!</p>
               </div>
             )}
           </CardContent>
