@@ -2,7 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
-import { insertVocabularySchema, insertUserProjectSchema } from "@shared/schema";
+import { insertVocabularySchema, insertUserProjectSchema, updateUserProjectSchema, completeProjectSchema } from "@shared/schema";
 import { z } from "zod";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./replit_integrations/auth";
 import multer from "multer";
@@ -174,13 +174,14 @@ export async function registerRoutes(
   app.post("/api/time-entries", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { date, startTime, endTime, breakMinutes, notes } = req.body;
+      const { date, startTime, endTime, breakMinutes, notes, projectId } = req.body;
       const entry = await storage.createTimeEntry(userId, {
         date: new Date(date),
         startTime,
         endTime,
         breakMinutes: breakMinutes || 0,
         notes,
+        projectId: projectId || null,
       });
       res.status(201).json(entry);
     } catch (err) {
@@ -191,13 +192,14 @@ export async function registerRoutes(
   app.put("/api/time-entries/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { date, startTime, endTime, breakMinutes, notes } = req.body;
+      const { date, startTime, endTime, breakMinutes, notes, projectId } = req.body;
       const updated = await storage.updateTimeEntry(Number(req.params.id), userId, {
         date: date ? new Date(date) : undefined,
         startTime,
         endTime,
         breakMinutes,
         notes,
+        projectId: projectId !== undefined ? projectId : undefined,
       });
       if (!updated) {
         return res.status(404).json({ message: "Time entry not found" });
@@ -224,11 +226,12 @@ export async function registerRoutes(
   app.post("/api/todos", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { title, priority, dueDate } = req.body;
+      const { title, priority, dueDate, projectId } = req.body;
       const todo = await storage.createTodo(userId, {
         title,
         priority: priority || "medium",
         dueDate: dueDate ? new Date(dueDate) : null,
+        projectId: projectId || null,
       });
       res.status(201).json(todo);
     } catch (err) {
@@ -239,12 +242,13 @@ export async function registerRoutes(
   app.put("/api/todos/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { title, completed, priority, dueDate } = req.body;
+      const { title, completed, priority, dueDate, projectId } = req.body;
       const updated = await storage.updateTodo(Number(req.params.id), userId, {
         title,
         completed,
         priority,
         dueDate: dueDate ? new Date(dueDate) : undefined,
+        projectId: projectId !== undefined ? projectId : undefined,
       });
       if (!updated) {
         return res.status(404).json({ message: "Todo not found" });
@@ -271,13 +275,14 @@ export async function registerRoutes(
   app.post("/api/daily-logs", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { date, learned, challenges, problems, notes } = req.body;
+      const { date, learned, challenges, problems, notes, projectId } = req.body;
       const log = await storage.createDailyLog(userId, {
         date: new Date(date),
         learned,
         challenges,
         problems,
         notes,
+        projectId: projectId || null,
       });
       res.status(201).json(log);
     } catch (err) {
@@ -288,13 +293,14 @@ export async function registerRoutes(
   app.put("/api/daily-logs/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { date, learned, challenges, problems, notes } = req.body;
+      const { date, learned, challenges, problems, notes, projectId } = req.body;
       const updated = await storage.updateDailyLog(Number(req.params.id), userId, {
         date: date ? new Date(date) : undefined,
         learned,
         challenges,
         problems,
         notes,
+        projectId: projectId !== undefined ? projectId : undefined,
       });
       if (!updated) {
         return res.status(404).json({ message: "Daily log not found" });
@@ -328,6 +334,7 @@ export async function registerRoutes(
         sourceLanguage: parsed.sourceLanguage || "de",
         targetLanguage: parsed.targetLanguage || "en",
         description: parsed.description,
+        projectId: parsed.projectId || null,
       });
       res.status(201).json(vocab);
     } catch (err) {
@@ -338,13 +345,14 @@ export async function registerRoutes(
   app.put("/api/vocabulary/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { word, translation, sourceLanguage, targetLanguage, description } = req.body;
+      const { word, translation, sourceLanguage, targetLanguage, description, projectId } = req.body;
       const updated = await storage.updateVocabulary(Number(req.params.id), userId, {
         word,
         translation,
         sourceLanguage,
         targetLanguage,
         description,
+        projectId: projectId !== undefined ? projectId : undefined,
       });
       if (!updated) {
         return res.status(404).json({ message: "Vocabulary not found" });
@@ -408,7 +416,8 @@ export async function registerRoutes(
   app.put("/api/projects/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const updated = await storage.updateUserProject(Number(req.params.id), userId, req.body);
+      const parsed = updateUserProjectSchema.parse(req.body);
+      const updated = await storage.updateUserProject(Number(req.params.id), userId, parsed);
       if (!updated) {
         return res.status(404).json({ message: "Project not found" });
       }
@@ -421,13 +430,8 @@ export async function registerRoutes(
   app.post("/api/projects/:id/complete", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { feedback, selfReflection, skillsLearned, rating } = req.body;
-      const updated = await storage.completeUserProject(Number(req.params.id), userId, {
-        feedback,
-        selfReflection,
-        skillsLearned,
-        rating,
-      });
+      const parsed = completeProjectSchema.parse(req.body);
+      const updated = await storage.completeUserProject(Number(req.params.id), userId, parsed);
       if (!updated) {
         return res.status(404).json({ message: "Project not found" });
       }

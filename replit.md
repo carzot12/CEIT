@@ -5,8 +5,11 @@
 An English-language internship logbook for civil engineering students. The application helps students document their internship experience by tracking work hours, managing daily tasks, and recording learning experiences. It features a modern React frontend with a Node.js/Express backend, PostgreSQL database, and Replit OAuth authentication.
 
 ### Core Features
-- **Time Tracking**: Daily work hours with start/end times, break duration, automatic overtime calculation (8h standard)
-- **To-Do Lists**: Task management with priority levels (low/medium/high), due dates, completion tracking
+- **Multiple Internship Projects**: Track multiple internships with status (active/completed/archived), company details, and date tracking
+- **Project Completion**: Complete internships with feedback, self-reflection, skills learned, and 1-5 star rating
+- **Project Summary**: View aggregated data (total hours, work days, tasks, logs, vocabulary) for each project
+- **Time Tracking**: Daily work hours with start/end times, break duration, automatic overtime calculation (8h standard), CSV export and print
+- **To-Do Lists**: Task management with priority levels (low/medium/high), due dates, completion tracking, CSV export and print
 - **Daily Logbook**: Document learning experiences, challenges faced, and problems encountered during internship
 - **Vocabulary Register**: Collect technical terms with manual translation entry, supports 10 languages (de, en, es, fr, it, pt, tr, pl, ru, zh), CSV export and print functionality
 - **Company Settings**: Customizable branding with logo upload and construction site details

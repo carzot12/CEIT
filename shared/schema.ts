@@ -172,14 +172,19 @@ export const userProjects = pgTable("user_projects", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const insertUserProjectSchema = createInsertSchema(userProjects).omit({ id: true, createdAt: true, updatedAt: true, userId: true, completedAt: true });
+export const insertUserProjectSchema = createInsertSchema(userProjects).omit({ id: true, createdAt: true, updatedAt: true, userId: true, completedAt: true }).extend({
+  startDate: z.union([z.date(), z.string().transform((val) => new Date(val))]),
+  endDate: z.union([z.date(), z.string().transform((val) => new Date(val))]).optional().nullable(),
+});
+export const updateUserProjectSchema = insertUserProjectSchema.partial();
+export const completeProjectSchema = z.object({
+  feedback: z.string().optional(),
+  selfReflection: z.string().optional(),
+  skillsLearned: z.string().optional(),
+  rating: z.number().min(1).max(5).optional(),
+});
 export type UserProject = typeof userProjects.$inferSelect;
 export type InsertUserProject = z.infer<typeof insertUserProjectSchema>;
 export type CreateUserProjectRequest = Omit<InsertUserProject, 'userId'>;
-export type UpdateUserProjectRequest = Partial<CreateUserProjectRequest>;
-export type CompleteProjectRequest = {
-  feedback?: string;
-  selfReflection?: string;
-  skillsLearned?: string;
-  rating?: number;
-};
+export type UpdateUserProjectRequest = z.infer<typeof updateUserProjectSchema>;
+export type CompleteProjectRequest = z.infer<typeof completeProjectSchema>;
