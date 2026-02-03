@@ -171,11 +171,14 @@ export async function registerRoutes(
     res.json(activeProject || null);
   });
 
-  // Time Entries - filter by active project
+  // Time Entries - filter by active project (empty if no active project)
   app.get("/api/time-entries", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
     const activeProject = await storage.getActiveProject(userId);
-    const entries = await storage.getTimeEntries(userId, activeProject?.id);
+    if (!activeProject) {
+      return res.json([]);
+    }
+    const entries = await storage.getTimeEntries(userId, activeProject.id);
     res.json(entries);
   });
 
@@ -230,11 +233,14 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Todos - filter by active project
+  // Todos - filter by active project (empty if no active project)
   app.get("/api/todos", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
     const activeProject = await storage.getActiveProject(userId);
-    const todos = await storage.getTodos(userId, activeProject?.id);
+    if (!activeProject) {
+      return res.json([]);
+    }
+    const todos = await storage.getTodos(userId, activeProject.id);
     res.json(todos);
   });
 
@@ -286,11 +292,14 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Daily Logs - filter by active project
+  // Daily Logs - filter by active project (empty if no active project)
   app.get("/api/daily-logs", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
     const activeProject = await storage.getActiveProject(userId);
-    const logs = await storage.getDailyLogs(userId, activeProject?.id);
+    if (!activeProject) {
+      return res.json([]);
+    }
+    const logs = await storage.getDailyLogs(userId, activeProject.id);
     res.json(logs);
   });
 
@@ -345,11 +354,14 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Vocabulary - filter by active project
+  // Vocabulary - filter by active project (empty if no active project)
   app.get("/api/vocabulary", isAuthenticated, async (req: any, res) => {
     const userId = req.user.claims.sub;
     const activeProject = await storage.getActiveProject(userId);
-    const vocab = await storage.getVocabulary(userId, activeProject?.id);
+    if (!activeProject) {
+      return res.json([]);
+    }
+    const vocab = await storage.getVocabulary(userId, activeProject.id);
     res.json(vocab);
   });
 

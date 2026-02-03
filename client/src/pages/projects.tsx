@@ -81,6 +81,7 @@ export default function ProjectsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/projects/active"] });
       setShowNewDialog(false);
       newProjectForm.reset();
       toast({ title: "Project created", description: "Your new internship has been added." });
@@ -96,6 +97,11 @@ export default function ProjectsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/projects/active"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/time-entries"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/todos"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/daily-logs"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/vocabulary"] });
       setShowCompleteDialog(false);
       setSelectedProject(null);
       completionForm.reset();
@@ -112,6 +118,7 @@ export default function ProjectsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/projects/active"] });
       toast({ title: "Project deleted" });
     },
     onError: () => {
@@ -125,6 +132,7 @@ export default function ProjectsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/projects/active"] });
       toast({ title: "Project archived" });
     },
   });
