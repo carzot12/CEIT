@@ -8,6 +8,7 @@ An English-language internship logbook for civil engineering students. The appli
 - **Time Tracking**: Daily work hours with start/end times, break duration, automatic overtime calculation (8h standard)
 - **To-Do Lists**: Task management with priority levels (low/medium/high), due dates, completion tracking
 - **Daily Logbook**: Document learning experiences, challenges faced, and problems encountered during internship
+- **Vocabulary Register**: Collect technical terms with manual translation entry, supports 10 languages (de, en, es, fr, it, pt, tr, pl, ru, zh), CSV export and print functionality
 - **Company Settings**: Customizable branding with logo upload and construction site details
 
 ## User Preferences
