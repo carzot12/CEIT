@@ -7,6 +7,7 @@ import {
   timeEntries,
   todos,
   dailyLogs,
+  vocabulary,
   type Internship,
   type InsertInternship,
   type Application,
@@ -25,7 +26,10 @@ import {
   type UpdateTodoRequest,
   type DailyLog,
   type CreateDailyLogRequest,
-  type UpdateDailyLogRequest
+  type UpdateDailyLogRequest,
+  type Vocabulary,
+  type CreateVocabularyRequest,
+  type UpdateVocabularyRequest
 } from "@shared/schema";
 import { eq, desc, and } from "drizzle-orm";
 // Re-export auth storage
@@ -68,6 +72,12 @@ export interface IStorage {
   createDailyLog(userId: string, log: CreateDailyLogRequest): Promise<DailyLog>;
   updateDailyLog(id: number, userId: string, log: UpdateDailyLogRequest): Promise<DailyLog | undefined>;
   deleteDailyLog(id: number, userId: string): Promise<boolean>;
+
+  // Vocabulary
+  getVocabulary(userId: string): Promise<Vocabulary[]>;
+  createVocabulary(userId: string, vocab: CreateVocabularyRequest): Promise<Vocabulary>;
+  updateVocabulary(id: number, userId: string, vocab: UpdateVocabularyRequest): Promise<Vocabulary | undefined>;
+  deleteVocabulary(id: number, userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -239,6 +249,34 @@ export class DatabaseStorage implements IStorage {
   async deleteDailyLog(id: number, userId: string): Promise<boolean> {
     await db.delete(dailyLogs)
       .where(and(eq(dailyLogs.id, id), eq(dailyLogs.userId, userId)));
+    return true;
+  }
+
+  // Vocabulary
+  async getVocabulary(userId: string): Promise<Vocabulary[]> {
+    return await db.select().from(vocabulary)
+      .where(eq(vocabulary.userId, userId))
+      .orderBy(desc(vocabulary.createdAt));
+  }
+
+  async createVocabulary(userId: string, vocab: CreateVocabularyRequest): Promise<Vocabulary> {
+    const [newVocab] = await db.insert(vocabulary)
+      .values({ ...vocab, userId })
+      .returning();
+    return newVocab;
+  }
+
+  async updateVocabulary(id: number, userId: string, vocab: UpdateVocabularyRequest): Promise<Vocabulary | undefined> {
+    const [updated] = await db.update(vocabulary)
+      .set({ ...vocab, updatedAt: new Date() })
+      .where(and(eq(vocabulary.id, id), eq(vocabulary.userId, userId)))
+      .returning();
+    return updated;
+  }
+
+  async deleteVocabulary(id: number, userId: string): Promise<boolean> {
+    await db.delete(vocabulary)
+      .where(and(eq(vocabulary.id, id), eq(vocabulary.userId, userId)));
     return true;
   }
 }

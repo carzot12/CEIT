@@ -310,6 +310,56 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  // Vocabulary
+  app.get("/api/vocabulary", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    const vocab = await storage.getVocabulary(userId);
+    res.json(vocab);
+  });
+
+  app.post("/api/vocabulary", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { word, translation, sourceLanguage, targetLanguage, description } = req.body;
+      const vocab = await storage.createVocabulary(userId, {
+        word,
+        translation,
+        sourceLanguage: sourceLanguage || "de",
+        targetLanguage: targetLanguage || "en",
+        description,
+      });
+      res.status(201).json(vocab);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Creation failed" });
+    }
+  });
+
+  app.put("/api/vocabulary/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { word, translation, sourceLanguage, targetLanguage, description } = req.body;
+      const updated = await storage.updateVocabulary(Number(req.params.id), userId, {
+        word,
+        translation,
+        sourceLanguage,
+        targetLanguage,
+        description,
+      });
+      if (!updated) {
+        return res.status(404).json({ message: "Vocabulary not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: err instanceof Error ? err.message : "Update failed" });
+    }
+  });
+
+  app.delete("/api/vocabulary/:id", isAuthenticated, async (req: any, res) => {
+    const userId = req.user.claims.sub;
+    await storage.deleteVocabulary(Number(req.params.id), userId);
+    res.status(204).send();
+  });
+
   // Seed Data
   await seedDatabase();
 
