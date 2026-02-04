@@ -21,15 +21,27 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 import type { UserProject } from "@shared/schema";
+import { WelcomeModal } from "./welcome-modal";
+import { FarewellModal } from "./farewell-modal";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { user, logout } = useAuth();
   const { language, setLanguage, t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
+  const [showFarewellModal, setShowFarewellModal] = useState(false);
   const { data: activeProject } = useQuery<UserProject | null>({
     queryKey: ["/api/projects/active"],
   });
+
+  const handleLogoutClick = () => {
+    setShowFarewellModal(true);
+  };
+
+  const handleConfirmLogout = () => {
+    setShowFarewellModal(false);
+    logout();
+  };
 
   const navigation = [
     { name: t("dashboard"), href: "/dashboard", icon: LayoutDashboard },
@@ -156,7 +168,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             variant="ghost" 
             size="sm"
             className="flex-1 text-muted-foreground hover:text-destructive"
-            onClick={() => logout()}
+            onClick={handleLogoutClick}
             data-testid="button-sign-out"
           >
             <LogOut className="w-4 h-4 mr-2" />
@@ -219,6 +231,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
       </div>
+
+      {/* Welcome Modal */}
+      <WelcomeModal userName={user?.firstName || undefined} />
+
+      {/* Farewell Modal */}
+      <FarewellModal 
+        isOpen={showFarewellModal}
+        onClose={() => setShowFarewellModal(false)}
+        onConfirmLogout={handleConfirmLogout}
+      />
     </div>
   );
 }
