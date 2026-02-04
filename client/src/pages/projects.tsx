@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,14 +15,28 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
-import { Loader2, Plus, Building2, MapPin, Calendar, Clock, CheckCircle2, Archive, Trash2, BarChart3, BookOpen, ListTodo, Languages, Star } from "lucide-react";
+import { Loader2, Plus, Building2, MapPin, Calendar, Clock, CheckCircle2, Archive, Trash2, BarChart3, BookOpen, ListTodo, Languages, Star, Pencil, Phone, Mail, HardHat } from "lucide-react";
 import type { UserProject } from "@shared/schema";
 
 const newProjectSchema = z.object({
   title: z.string().min(1, "Title is required"),
   company: z.string().min(1, "Company is required"),
   location: z.string().optional(),
+  constructionSite: z.string().optional(),
+  companyAddress: z.string().optional(),
+  companyPhone: z.string().optional(),
+  companyEmail: z.string().email().optional().or(z.literal("")),
   startDate: z.string().min(1, "Start date is required"),
+});
+
+const editProjectSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  company: z.string().min(1, "Company is required"),
+  location: z.string().optional(),
+  constructionSite: z.string().optional(),
+  companyAddress: z.string().optional(),
+  companyPhone: z.string().optional(),
+  companyEmail: z.string().email().optional().or(z.literal("")),
 });
 
 const completionSchema = z.object({
@@ -33,12 +47,14 @@ const completionSchema = z.object({
 });
 
 type NewProjectFormData = z.infer<typeof newProjectSchema>;
+type EditProjectFormData = z.infer<typeof editProjectSchema>;
 type CompletionFormData = z.infer<typeof completionSchema>;
 
 export default function ProjectsPage() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("active");
   const [showNewDialog, setShowNewDialog] = useState(false);
+  const [showEditDialog, setShowEditDialog] = useState(false);
   const [showCompleteDialog, setShowCompleteDialog] = useState(false);
   const [showSummaryDialog, setShowSummaryDialog] = useState(false);
   const [selectedProject, setSelectedProject] = useState<UserProject | null>(null);
@@ -49,7 +65,24 @@ export default function ProjectsPage() {
       title: "",
       company: "",
       location: "",
+      constructionSite: "",
+      companyAddress: "",
+      companyPhone: "",
+      companyEmail: "",
       startDate: "",
+    },
+  });
+
+  const editProjectForm = useForm<EditProjectFormData>({
+    resolver: zodResolver(editProjectSchema),
+    defaultValues: {
+      title: "",
+      company: "",
+      location: "",
+      constructionSite: "",
+      companyAddress: "",
+      companyPhone: "",
+      companyEmail: "",
     },
   });
 
@@ -88,6 +121,22 @@ export default function ProjectsPage() {
     },
     onError: () => {
       toast({ title: "Error", description: "Failed to create project.", variant: "destructive" });
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: EditProjectFormData }) => {
+      return await apiRequest("PUT", `/api/projects/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/projects/active"] });
+      setShowEditDialog(false);
+      setSelectedProject(null);
+      toast({ title: "Project updated", description: "Internship details have been saved." });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to update project.", variant: "destructive" });
     },
   });
 
@@ -145,10 +194,30 @@ export default function ProjectsPage() {
     createMutation.mutate(data);
   };
 
+  const handleEditProjectSubmit = (data: EditProjectFormData) => {
+    if (selectedProject) {
+      updateMutation.mutate({ id: selectedProject.id, data });
+    }
+  };
+
   const handleCompleteSubmit = (data: CompletionFormData) => {
     if (selectedProject) {
       completeMutation.mutate({ id: selectedProject.id, data });
     }
+  };
+
+  const openEditDialog = (project: UserProject) => {
+    setSelectedProject(project);
+    editProjectForm.reset({
+      title: project.title,
+      company: project.company,
+      location: project.location || "",
+      constructionSite: project.constructionSite || "",
+      companyAddress: project.companyAddress || "",
+      companyPhone: project.companyPhone || "",
+      companyEmail: project.companyEmail || "",
+    });
+    setShowEditDialog(true);
   };
 
   const renderProjectCard = (project: UserProject) => (
@@ -162,16 +231,44 @@ export default function ProjectsPage() {
               {project.company}
             </CardDescription>
           </div>
-          <Badge variant={project.status === "active" ? "default" : project.status === "completed" ? "secondary" : "outline"}>
-            {project.status}
-          </Badge>
+          <div className="flex items-center gap-2">
+            <Badge variant={project.status === "active" ? "default" : project.status === "completed" ? "secondary" : "outline"}>
+              {project.status}
+            </Badge>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => openEditDialog(project)}
+              data-testid={`button-edit-${project.id}`}
+            >
+              <Pencil className="w-4 h-4" />
+            </Button>
+          </div>
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
+        {project.constructionSite && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <HardHat className="w-4 h-4" />
+            {project.constructionSite}
+          </div>
+        )}
         {project.location && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="w-4 h-4" />
             {project.location}
+          </div>
+        )}
+        {project.companyPhone && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Phone className="w-4 h-4" />
+            {project.companyPhone}
+          </div>
+        )}
+        {project.companyEmail && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Mail className="w-4 h-4" />
+            {project.companyEmail}
           </div>
         )}
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -330,10 +427,10 @@ export default function ProjectsPage() {
         </Tabs>
 
         <Dialog open={showNewDialog} onOpenChange={setShowNewDialog}>
-          <DialogContent>
+          <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>New Internship</DialogTitle>
-              <DialogDescription>Create a new internship project to track your work.</DialogDescription>
+              <DialogDescription>Create a new internship project with company details.</DialogDescription>
             </DialogHeader>
             <Form {...newProjectForm}>
               <form onSubmit={newProjectForm.handleSubmit(handleNewProjectSubmit)} className="space-y-4">
@@ -355,7 +452,7 @@ export default function ProjectsPage() {
                   name="company"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Company</FormLabel>
+                      <FormLabel>Company Name</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g., ABC Construction Ltd." {...field} data-testid="input-company" />
                       </FormControl>
@@ -365,10 +462,64 @@ export default function ProjectsPage() {
                 />
                 <FormField
                   control={newProjectForm.control}
+                  name="constructionSite"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Construction Site (optional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., New Office Building, Hauptstraße 25" {...field} data-testid="input-construction-site" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={newProjectForm.control}
+                  name="companyAddress"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Company Address (optional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Musterstraße 123, 12345 Berlin" {...field} data-testid="input-company-address" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={newProjectForm.control}
+                    name="companyPhone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Phone (optional)</FormLabel>
+                        <FormControl>
+                          <Input placeholder="+49 123 456789" {...field} data-testid="input-company-phone" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={newProjectForm.control}
+                    name="companyEmail"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email (optional)</FormLabel>
+                        <FormControl>
+                          <Input type="email" placeholder="info@company.de" {...field} data-testid="input-company-email" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <FormField
+                  control={newProjectForm.control}
                   name="location"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Location (optional)</FormLabel>
+                      <FormLabel>City / Location (optional)</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g., Berlin, Germany" {...field} data-testid="input-location" />
                       </FormControl>
@@ -592,6 +743,121 @@ export default function ProjectsPage() {
                 Close
               </Button>
             </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+          <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Edit Internship</DialogTitle>
+              <DialogDescription>Update your internship and company details.</DialogDescription>
+            </DialogHeader>
+            <Form {...editProjectForm}>
+              <form onSubmit={editProjectForm.handleSubmit(handleEditProjectSubmit)} className="space-y-4">
+                <FormField
+                  control={editProjectForm.control}
+                  name="title"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Internship Title</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Construction Site Assistant" {...field} data-testid="input-edit-title" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={editProjectForm.control}
+                  name="company"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Company Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., ABC Construction Ltd." {...field} data-testid="input-edit-company" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={editProjectForm.control}
+                  name="constructionSite"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Construction Site (optional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., New Office Building, Hauptstraße 25" {...field} data-testid="input-edit-construction-site" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={editProjectForm.control}
+                  name="companyAddress"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Company Address (optional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Musterstraße 123, 12345 Berlin" {...field} data-testid="input-edit-company-address" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={editProjectForm.control}
+                    name="companyPhone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Phone (optional)</FormLabel>
+                        <FormControl>
+                          <Input placeholder="+49 123 456789" {...field} data-testid="input-edit-company-phone" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={editProjectForm.control}
+                    name="companyEmail"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email (optional)</FormLabel>
+                        <FormControl>
+                          <Input type="email" placeholder="info@company.de" {...field} data-testid="input-edit-company-email" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <FormField
+                  control={editProjectForm.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>City / Location (optional)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., Berlin, Germany" {...field} data-testid="input-edit-location" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <DialogFooter>
+                  <Button type="button" variant="outline" onClick={() => setShowEditDialog(false)}>
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={updateMutation.isPending} data-testid="button-update-project">
+                    {updateMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                    Save Changes
+                  </Button>
+                </DialogFooter>
+              </form>
+            </Form>
           </DialogContent>
         </Dialog>
       </div>

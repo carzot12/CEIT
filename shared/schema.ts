@@ -159,6 +159,12 @@ export const userProjects = pgTable("user_projects", {
   title: text("title").notNull(),
   company: text("company").notNull(),
   location: text("location"),
+  // Company details
+  constructionSite: text("construction_site"),
+  companyAddress: text("company_address"),
+  companyPhone: text("company_phone"),
+  companyEmail: text("company_email"),
+  // Dates
   startDate: timestamp("start_date").notNull(),
   endDate: timestamp("end_date"),
   status: text("status", { enum: ["active", "completed", "archived"] }).notNull().default("active"),
