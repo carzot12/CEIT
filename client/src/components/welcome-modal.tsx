@@ -40,17 +40,9 @@ export function WelcomeModal({ userName }: WelcomeModalProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <h2 className="text-3xl font-display font-bold text-foreground mb-2">
-              Hallihallo! 
+            <h2 className="text-3xl font-display font-bold text-foreground mb-6">
+              Hallihallo!
             </h2>
-            <p className="text-xl text-primary font-semibold mb-4">
-              SCJ
-            </p>
-            {userName && (
-              <p className="text-muted-foreground mb-6">
-                Schön, dass du da bist, {userName}!
-              </p>
-            )}
           </motion.div>
 
           <motion.div
