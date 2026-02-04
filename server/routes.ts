@@ -145,16 +145,13 @@ export async function registerRoutes(
   app.put("/api/user/profile", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { firstName, lastName, university, studyProgram, internshipStart, internshipEnd, supervisor } = req.body;
+      const { firstName, lastName, university, studyProgram } = req.body;
       
       const updated = await storage.updateUserProfile(userId, {
         firstName,
         lastName,
         university,
         studyProgram,
-        internshipStart: internshipStart ? new Date(internshipStart) : null,
-        internshipEnd: internshipEnd ? new Date(internshipEnd) : null,
-        supervisor,
         profileCompleted: new Date(),
       });
       

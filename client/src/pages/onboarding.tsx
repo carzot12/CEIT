@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Building2, GraduationCap, Loader2, ArrowRight } from "lucide-react";
+import { GraduationCap, Loader2, ArrowRight } from "lucide-react";
 
 export default function OnboardingPage() {
   const { toast } = useToast();
@@ -15,9 +15,6 @@ export default function OnboardingPage() {
     lastName: "",
     university: "",
     studyProgram: "",
-    internshipStart: "",
-    internshipEnd: "",
-    supervisor: "",
   });
 
   const completeOnboardingMutation = useMutation({
@@ -27,7 +24,7 @@ export default function OnboardingPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      toast({ title: "Profile completed!", description: "Welcome to the Internship Portal." });
+      toast({ title: "Profile completed!", description: "Welcome to the Internship Logbook." });
       window.location.href = "/dashboard";
     },
     onError: () => {
@@ -46,14 +43,14 @@ export default function OnboardingPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl shadow-xl border-slate-200">
+      <Card className="w-full max-w-lg shadow-xl border-slate-200">
         <CardHeader className="text-center pb-2">
-          <div className="mx-auto mb-4 w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-            <GraduationCap className="w-8 h-8 text-blue-600" />
+          <div className="mx-auto mb-4 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+            <GraduationCap className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-display">Welcome to the Internship Portal</CardTitle>
+          <CardTitle className="text-2xl font-display">Welcome to the Internship Logbook</CardTitle>
           <CardDescription className="text-base">
-            Please complete your profile to get started with tracking your internship.
+            Please tell us a bit about yourself to get started.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -90,7 +87,7 @@ export default function OnboardingPage() {
                   id="university"
                   value={formData.university}
                   onChange={(e) => setFormData({ ...formData, university: e.target.value })}
-                  placeholder="e.g. MIT"
+                  placeholder="e.g. TU Berlin"
                   data-testid="input-university"
                 />
               </div>
@@ -106,39 +103,9 @@ export default function OnboardingPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="internshipStart">Internship Start Date</Label>
-                <Input
-                  id="internshipStart"
-                  type="date"
-                  value={formData.internshipStart}
-                  onChange={(e) => setFormData({ ...formData, internshipStart: e.target.value })}
-                  data-testid="input-internship-start"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="internshipEnd">Internship End Date</Label>
-                <Input
-                  id="internshipEnd"
-                  type="date"
-                  value={formData.internshipEnd}
-                  onChange={(e) => setFormData({ ...formData, internshipEnd: e.target.value })}
-                  data-testid="input-internship-end"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="supervisor">Supervisor Name</Label>
-              <Input
-                id="supervisor"
-                value={formData.supervisor}
-                onChange={(e) => setFormData({ ...formData, supervisor: e.target.value })}
-                placeholder="e.g. Dr. Smith"
-                data-testid="input-supervisor"
-              />
-            </div>
+            <p className="text-sm text-muted-foreground text-center">
+              You can add your internship details after registration.
+            </p>
 
             <Button
               type="submit"
