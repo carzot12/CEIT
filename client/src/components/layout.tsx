@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
+import { differenceInDays } from "date-fns";
 import { 
   LayoutDashboard, 
   LogOut, 
@@ -12,7 +13,8 @@ import {
   Ruler,
   Languages,
   FolderKanban,
-  Building2
+  Building2,
+  Timer
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -77,6 +79,37 @@ export function Layout({ children }: { children: React.ReactNode }) {
           );
         })}
       </div>
+
+      {activeProject?.endDate && (
+        <div className="mx-3 mb-3 p-3 bg-primary/10 border border-primary/20" data-testid="countdown-display">
+          <div className="flex items-center gap-2 mb-1">
+            <Timer className="w-4 h-4 text-primary" />
+            <span className="text-xs font-semibold text-primary uppercase tracking-wide">Countdown</span>
+          </div>
+          {(() => {
+            const daysLeft = differenceInDays(new Date(activeProject.endDate), new Date());
+            if (daysLeft < 0) {
+              return (
+                <p className="text-sm text-muted-foreground">
+                  Internship ended <span className="font-bold text-foreground">{Math.abs(daysLeft)}</span> days ago
+                </p>
+              );
+            } else if (daysLeft === 0) {
+              return (
+                <p className="text-sm text-foreground font-semibold">
+                  Last day of internship!
+                </p>
+              );
+            } else {
+              return (
+                <p className="text-sm text-muted-foreground">
+                  <span className="text-2xl font-bold text-foreground">{daysLeft}</span> days remaining
+                </p>
+              );
+            }
+          })()}
+        </div>
+      )}
 
       <div className="p-4 border-t border-border">
         <div className="flex items-center gap-3 p-3 bg-muted mb-3">

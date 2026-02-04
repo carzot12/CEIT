@@ -27,6 +27,7 @@ const newProjectSchema = z.object({
   companyPhone: z.string().optional(),
   companyEmail: z.string().email().optional().or(z.literal("")),
   startDate: z.string().min(1, "Start date is required"),
+  endDate: z.string().optional(),
 });
 
 const editProjectSchema = z.object({
@@ -37,6 +38,8 @@ const editProjectSchema = z.object({
   companyAddress: z.string().optional(),
   companyPhone: z.string().optional(),
   companyEmail: z.string().email().optional().or(z.literal("")),
+  startDate: z.string().optional(),
+  endDate: z.string().optional(),
 });
 
 const completionSchema = z.object({
@@ -70,6 +73,7 @@ export default function ProjectsPage() {
       companyPhone: "",
       companyEmail: "",
       startDate: "",
+      endDate: "",
     },
   });
 
@@ -83,6 +87,8 @@ export default function ProjectsPage() {
       companyAddress: "",
       companyPhone: "",
       companyEmail: "",
+      startDate: "",
+      endDate: "",
     },
   });
 
@@ -110,6 +116,7 @@ export default function ProjectsPage() {
       return await apiRequest("POST", "/api/projects", {
         ...data,
         startDate: new Date(data.startDate),
+        endDate: data.endDate ? new Date(data.endDate) : null,
       });
     },
     onSuccess: () => {
@@ -126,7 +133,11 @@ export default function ProjectsPage() {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: number; data: EditProjectFormData }) => {
-      return await apiRequest("PUT", `/api/projects/${id}`, data);
+      return await apiRequest("PUT", `/api/projects/${id}`, {
+        ...data,
+        startDate: data.startDate ? new Date(data.startDate) : undefined,
+        endDate: data.endDate ? new Date(data.endDate) : null,
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
@@ -216,6 +227,8 @@ export default function ProjectsPage() {
       companyAddress: project.companyAddress || "",
       companyPhone: project.companyPhone || "",
       companyEmail: project.companyEmail || "",
+      startDate: project.startDate ? format(new Date(project.startDate), "yyyy-MM-dd") : "",
+      endDate: project.endDate ? format(new Date(project.endDate), "yyyy-MM-dd") : "",
     });
     setShowEditDialog(true);
   };
@@ -527,19 +540,34 @@ export default function ProjectsPage() {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={newProjectForm.control}
-                  name="startDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Start Date</FormLabel>
-                      <FormControl>
-                        <Input type="date" {...field} data-testid="input-start-date" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={newProjectForm.control}
+                    name="startDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Start Date</FormLabel>
+                        <FormControl>
+                          <Input type="date" {...field} data-testid="input-start-date" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={newProjectForm.control}
+                    name="endDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>End Date (optional)</FormLabel>
+                        <FormControl>
+                          <Input type="date" {...field} data-testid="input-end-date" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
                 <DialogFooter>
                   <Button type="button" variant="outline" onClick={() => setShowNewDialog(false)}>
                     Cancel
@@ -847,6 +875,34 @@ export default function ProjectsPage() {
                     </FormItem>
                   )}
                 />
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={editProjectForm.control}
+                    name="startDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Start Date</FormLabel>
+                        <FormControl>
+                          <Input type="date" {...field} data-testid="input-edit-start-date" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={editProjectForm.control}
+                    name="endDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>End Date (optional)</FormLabel>
+                        <FormControl>
+                          <Input type="date" {...field} data-testid="input-edit-end-date" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
                 <DialogFooter>
                   <Button type="button" variant="outline" onClick={() => setShowEditDialog(false)}>
                     Cancel
