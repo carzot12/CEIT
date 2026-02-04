@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Select,
   SelectContent,
@@ -15,8 +16,9 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, Languages, Download, Printer } from "lucide-react";
-import type { Vocabulary } from "@shared/schema";
+import { Plus, Trash2, Languages, Download, Printer, AlertTriangle } from "lucide-react";
+import { Link } from "wouter";
+import type { Vocabulary, UserProject } from "@shared/schema";
 
 const languages = [
   { code: "de", name: "Deutsch" },
@@ -35,7 +37,11 @@ export default function VocabularyPage() {
   const { data: vocabulary, isLoading } = useQuery<Vocabulary[]>({
     queryKey: ["/api/vocabulary"],
   });
+  const { data: activeProject } = useQuery<UserProject | null>({
+    queryKey: ["/api/projects/active"],
+  });
   const { toast } = useToast();
+  const hasActiveProject = !!activeProject;
 
   const [word, setWord] = useState("");
   const [translation, setTranslation] = useState("");
@@ -182,6 +188,20 @@ export default function VocabularyPage() {
   return (
     <Layout>
       <div className="space-y-8 max-w-4xl mx-auto">
+        {!hasActiveProject && (
+          <Alert variant="destructive" data-testid="alert-no-project">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>No Active Internship</AlertTitle>
+            <AlertDescription>
+              You need an active internship project to add and view vocabulary.{" "}
+              <Link href="/projects" className="underline font-medium">
+                Go to Projects
+              </Link>{" "}
+              to create or activate one.
+            </AlertDescription>
+          </Alert>
+        )}
+        
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/layout";
 import { useDailyLogs, useCreateDailyLog, useUpdateDailyLog, useDeleteDailyLog } from "@/hooks/use-daily-logs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Dialog,
   DialogContent,
@@ -22,11 +24,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { BookOpen, Plus, Pencil, Trash2, ChevronDown, ChevronUp, Lightbulb, AlertTriangle, AlertCircle, FileText, Calendar } from "lucide-react";
 import { format } from "date-fns";
-import type { DailyLog } from "@shared/schema";
+import { Link } from "wouter";
+import type { DailyLog, UserProject } from "@shared/schema";
 
 export default function DailyLogPage() {
   const { data: logs, isLoading } = useDailyLogs();
+  const { data: activeProject } = useQuery<UserProject | null>({
+    queryKey: ["/api/projects/active"],
+  });
   const createLog = useCreateDailyLog();
+  const hasActiveProject = !!activeProject;
   const updateLog = useUpdateDailyLog();
   const deleteLog = useDeleteDailyLog();
   const { toast } = useToast();
@@ -135,6 +142,20 @@ export default function DailyLogPage() {
   return (
     <Layout>
       <div className="space-y-8 max-w-4xl mx-auto">
+        {!hasActiveProject && (
+          <Alert variant="destructive" data-testid="alert-no-project">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>No Active Internship</AlertTitle>
+            <AlertDescription>
+              You need an active internship project to add and view log entries.{" "}
+              <Link href="/projects" className="underline font-medium">
+                Go to Projects
+              </Link>{" "}
+              to create or activate one.
+            </AlertDescription>
+          </Alert>
+        )}
+        
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">

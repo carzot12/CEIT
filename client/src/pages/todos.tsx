@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/layout";
 import { useTodos, useCreateTodo, useUpdateTodo, useDeleteTodo } from "@/hooks/use-todos";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Select,
   SelectContent,
@@ -15,9 +17,10 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, CheckCircle2, Circle, Calendar, Download, Printer } from "lucide-react";
+import { Plus, Trash2, CheckCircle2, Circle, Calendar, Download, Printer, AlertTriangle } from "lucide-react";
 import { format } from "date-fns";
-import type { Todo } from "@shared/schema";
+import { Link } from "wouter";
+import type { Todo, UserProject } from "@shared/schema";
 
 const priorityColors: Record<string, string> = {
   low: "bg-gradient-to-br from-emerald-500 to-green-500 text-white",
@@ -27,6 +30,9 @@ const priorityColors: Record<string, string> = {
 
 export default function TodosPage() {
   const { data: todos, isLoading } = useTodos();
+  const { data: activeProject } = useQuery<UserProject | null>({
+    queryKey: ["/api/projects/active"],
+  });
   const createTodo = useCreateTodo();
   const updateTodo = useUpdateTodo();
   const deleteTodo = useDeleteTodo();
@@ -35,6 +41,8 @@ export default function TodosPage() {
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<"low" | "medium" | "high">("medium");
   const [dueDate, setDueDate] = useState("");
+  
+  const hasActiveProject = !!activeProject;
 
   const activeTodos = todos?.filter((t) => !t.completed) || [];
   const completedTodos = todos?.filter((t) => t.completed) || [];
@@ -247,6 +255,20 @@ export default function TodosPage() {
   return (
     <Layout>
       <div className="space-y-8 max-w-4xl mx-auto">
+        {!hasActiveProject && (
+          <Alert variant="destructive" data-testid="alert-no-project">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>No Active Internship</AlertTitle>
+            <AlertDescription>
+              You need an active internship project to add and view todos.{" "}
+              <Link href="/projects" className="underline font-medium">
+                Go to Projects
+              </Link>{" "}
+              to create or activate one.
+            </AlertDescription>
+          </Alert>
+        )}
+        
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">

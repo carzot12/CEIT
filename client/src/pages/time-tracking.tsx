@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/layout";
 import { useTimeEntries, useCreateTimeEntry, useUpdateTimeEntry, useDeleteTimeEntry } from "@/hooks/use-time-entries";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Table,
   TableBody,
@@ -23,9 +25,10 @@ import {
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Clock, Calendar, Plus, Pencil, Trash2, TrendingUp, Timer, Coffee, Download, Printer } from "lucide-react";
+import { Clock, Calendar, Plus, Pencil, Trash2, TrendingUp, Timer, Coffee, Download, Printer, AlertTriangle } from "lucide-react";
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, isWithinInterval, parseISO } from "date-fns";
-import type { TimeEntry } from "@shared/schema";
+import { Link } from "wouter";
+import type { TimeEntry, UserProject } from "@shared/schema";
 
 function calculateNetHours(startTime: string, endTime: string | null | undefined, breakMinutes: number): number {
   if (!endTime) return 0;
@@ -45,10 +48,14 @@ function formatHours(hours: number): string {
 
 export default function TimeTrackingPage() {
   const { data: entries, isLoading } = useTimeEntries();
+  const { data: activeProject } = useQuery<UserProject | null>({
+    queryKey: ["/api/projects/active"],
+  });
   const createEntry = useCreateTimeEntry();
   const updateEntry = useUpdateTimeEntry();
   const deleteEntry = useDeleteTimeEntry();
   const { toast } = useToast();
+  const hasActiveProject = !!activeProject;
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingEntry, setEditingEntry] = useState<TimeEntry | null>(null);
@@ -323,6 +330,20 @@ export default function TimeTrackingPage() {
   return (
     <Layout>
       <div className="space-y-8 max-w-6xl mx-auto">
+        {!hasActiveProject && (
+          <Alert variant="destructive" data-testid="alert-no-project">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>No Active Internship</AlertTitle>
+            <AlertDescription>
+              You need an active internship project to add and view time entries.{" "}
+              <Link href="/projects" className="underline font-medium">
+                Go to Projects
+              </Link>{" "}
+              to create or activate one.
+            </AlertDescription>
+          </Alert>
+        )}
+        
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold" data-testid="text-page-title">
