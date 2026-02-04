@@ -19,15 +19,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
-import type { CompanySettings, UserProject } from "@shared/schema";
+import type { UserProject } from "@shared/schema";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const { data: companySettings } = useQuery<CompanySettings | null>({
-    queryKey: ["/api/company-settings"],
-  });
   const { data: activeProject } = useQuery<UserProject | null>({
     queryKey: ["/api/projects/active"],
   });
@@ -45,17 +42,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const NavContent = () => (
     <div className="flex flex-col h-full bg-card">
       <div className="p-6 border-b border-border">
-        <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
+        <Link href={activeProject ? "/dashboard" : "/projects"} className="flex items-center gap-3" data-testid="link-logo">
           <div className="w-8 h-8 bg-primary flex items-center justify-center">
             <Ruler className="w-4 h-4 text-primary-foreground" />
           </div>
           <div>
-            <h1 className="font-display font-bold text-foreground">
-              {activeProject?.company || companySettings?.companyName || "PRAKTIKUM"}
-            </h1>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">
-              {activeProject?.title || companySettings?.constructionSite || "Logbook"}
-            </p>
+            {activeProject ? (
+              <>
+                <h1 className="font-display font-bold text-foreground">
+                  {activeProject.company}
+                </h1>
+                <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                  {activeProject.title}
+                </p>
+              </>
+            ) : (
+              <>
+                <h1 className="font-display font-bold text-foreground">
+                  PRAKTIKUM
+                </h1>
+                <p className="text-xs text-muted-foreground">
+                  No internship created yet
+                </p>
+              </>
+            )}
           </div>
         </Link>
       </div>
@@ -153,9 +163,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="w-8 h-8 bg-primary flex items-center justify-center">
             <Ruler className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span className="font-display font-bold text-foreground">
-            {activeProject?.company || companySettings?.companyName || "PRAKTIKUM"}
-          </span>
+          <div>
+            <span className="font-display font-bold text-foreground">
+              {activeProject?.company || "PRAKTIKUM"}
+            </span>
+            {!activeProject && (
+              <p className="text-xs text-muted-foreground">No internship yet</p>
+            )}
+          </div>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
