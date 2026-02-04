@@ -65,7 +65,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 <h1 className="font-display font-bold text-foreground">
-                  PRAKTIKUM
+                  {language === "en" ? "Internship" : "PRAKTIKUM"}
                 </h1>
                 <p className="text-xs text-muted-foreground">
                   {t("noInternshipYet")}
@@ -184,7 +184,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <span className="font-display font-bold text-foreground">
-              {activeProject?.company || "PRAKTIKUM"}
+              {activeProject?.company || (language === "en" ? "Internship" : "PRAKTIKUM")}
             </span>
             {!activeProject && (
               <p className="text-xs text-muted-foreground">{t("noInternshipYet")}</p>
