@@ -96,6 +96,21 @@ const translations = {
     complete: "Complete",
     archive: "Archive",
     loading: "Loading...",
+    
+    // Onboarding
+    welcomeToLogbook: "Welcome to the Internship Logbook",
+    tellUsAboutYourself: "Please tell us a bit about yourself to get started.",
+    firstName: "First Name",
+    lastName: "Last Name",
+    universitySchool: "University / School",
+    studyProgram: "Study Program",
+    addInternshipAfter: "You can add your internship details after registration.",
+    getStarted: "Get Started",
+    profileCompleted: "Profile completed!",
+    welcomeMessage: "Welcome to the Internship Logbook.",
+    errorSaveProfile: "Could not save your profile.",
+    missingInfo: "Missing information",
+    enterNames: "Please enter your first and last name.",
   },
   de: {
     // Navigation
@@ -190,6 +205,21 @@ const translations = {
     complete: "Abschließen",
     archive: "Archivieren",
     loading: "Laden...",
+    
+    // Onboarding
+    welcomeToLogbook: "Willkommen beim Praktikums-Logbuch",
+    tellUsAboutYourself: "Bitte erzählen Sie uns etwas über sich, um loszulegen.",
+    firstName: "Vorname",
+    lastName: "Nachname",
+    universitySchool: "Universität / Schule",
+    studyProgram: "Studiengang",
+    addInternshipAfter: "Sie können Ihre Praktikumsdetails nach der Registrierung hinzufügen.",
+    getStarted: "Los geht's",
+    profileCompleted: "Profil abgeschlossen!",
+    welcomeMessage: "Willkommen beim Praktikums-Logbuch.",
+    errorSaveProfile: "Profil konnte nicht gespeichert werden.",
+    missingInfo: "Fehlende Angaben",
+    enterNames: "Bitte geben Sie Ihren Vor- und Nachnamen ein.",
   },
 };
 

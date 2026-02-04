@@ -6,16 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { GraduationCap, Loader2, ArrowRight } from "lucide-react";
+import { GraduationCap, Loader2, ArrowRight, Globe } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export default function OnboardingPage() {
   const { toast } = useToast();
+  const { t, language, setLanguage } = useI18n();
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
     university: "",
     studyProgram: "",
   });
+
+  const toggleLanguage = () => {
+    setLanguage(language === "en" ? "de" : "en");
+  };
 
   const completeOnboardingMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
@@ -24,56 +30,67 @@ export default function OnboardingPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      toast({ title: "Profile completed!", description: "Welcome to the Internship Logbook." });
+      toast({ title: t("profileCompleted"), description: t("welcomeMessage") });
       window.location.href = "/dashboard";
     },
     onError: () => {
-      toast({ title: "Error", description: "Could not save your profile.", variant: "destructive" });
+      toast({ title: "Error", description: t("errorSaveProfile"), variant: "destructive" });
     },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.firstName || !formData.lastName) {
-      toast({ title: "Missing information", description: "Please enter your first and last name.", variant: "destructive" });
+      toast({ title: t("missingInfo"), description: t("enterNames"), variant: "destructive" });
       return;
     }
     completeOnboardingMutation.mutate(formData);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-lg shadow-xl border-slate-200">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center p-4">
+      <Card className="w-full max-w-lg shadow-xl border-slate-200 dark:border-slate-700">
         <CardHeader className="text-center pb-2">
+          <div className="flex justify-end mb-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={toggleLanguage}
+              data-testid="button-onboarding-language-toggle"
+            >
+              <Globe className="w-4 h-4 mr-2" />
+              {language === "en" ? "DE" : "EN"}
+            </Button>
+          </div>
           <div className="mx-auto mb-4 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
             <GraduationCap className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-display">Welcome to the Internship Logbook</CardTitle>
+          <CardTitle className="text-2xl font-display">{t("welcomeToLogbook")}</CardTitle>
           <CardDescription className="text-base">
-            Please tell us a bit about yourself to get started.
+            {t("tellUsAboutYourself")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="firstName">First Name *</Label>
+                <Label htmlFor="firstName">{t("firstName")} *</Label>
                 <Input
                   id="firstName"
                   value={formData.firstName}
                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  placeholder="John"
+                  placeholder={language === "en" ? "John" : "Max"}
                   required
                   data-testid="input-first-name"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName">Last Name *</Label>
+                <Label htmlFor="lastName">{t("lastName")} *</Label>
                 <Input
                   id="lastName"
                   value={formData.lastName}
                   onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  placeholder="Doe"
+                  placeholder={language === "en" ? "Doe" : "Mustermann"}
                   required
                   data-testid="input-last-name"
                 />
@@ -82,29 +99,29 @@ export default function OnboardingPage() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="university">University / School</Label>
+                <Label htmlFor="university">{t("universitySchool")}</Label>
                 <Input
                   id="university"
                   value={formData.university}
                   onChange={(e) => setFormData({ ...formData, university: e.target.value })}
-                  placeholder="e.g. TU Berlin"
+                  placeholder={language === "en" ? "e.g. TU Berlin" : "z.B. TU Berlin"}
                   data-testid="input-university"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="studyProgram">Study Program</Label>
+                <Label htmlFor="studyProgram">{t("studyProgram")}</Label>
                 <Input
                   id="studyProgram"
                   value={formData.studyProgram}
                   onChange={(e) => setFormData({ ...formData, studyProgram: e.target.value })}
-                  placeholder="e.g. Civil Engineering"
+                  placeholder={language === "en" ? "e.g. Civil Engineering" : "z.B. Bauingenieurwesen"}
                   data-testid="input-study-program"
                 />
               </div>
             </div>
 
             <p className="text-sm text-muted-foreground text-center">
-              You can add your internship details after registration.
+              {t("addInternshipAfter")}
             </p>
 
             <Button
@@ -118,7 +135,7 @@ export default function OnboardingPage() {
               ) : (
                 <ArrowRight className="h-4 w-4 mr-2" />
               )}
-              Get Started
+              {t("getStarted")}
             </Button>
           </form>
         </CardContent>
